@@ -61,7 +61,22 @@
       <circle class="ring-fill" cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="126" style="stroke-dashoffset:var(--ld,126)"/>
     </svg>
 
-    <div class="band b1" data-a="0" data-b="0.3" data-fx="rise">
+    <div class="band b2" data-a="0" data-b="0.32" data-fx="drift">
+      <p class="kicker mono chip">Who we are</p>
+      <h2 class="split display">We handle the information, registration and guidance.</h2>
+      <p class="sub">So students can focus on the problems.</p>
+    </div>
+
+    <div class="band b4" data-a="0.36" data-b="0.66" data-fx="rise">
+      <p class="kicker mono chip">Coming to Pakistan</p>
+      <h2 class="split display">Choose your olympiad.</h2>
+      <div class="cta-row">
+        <a class="btn world-btn ai" href="#enter-ai"><span class="dot"></span>Artificial Intelligence</a>
+        <a class="btn world-btn chem" href="#enter-chem"><span class="dot"></span>Chemistry</a>
+      </div>
+    </div>
+
+    <div class="band b1" data-a="0.7" data-b="1" data-fx="rise">
       <p class="kicker mono chip">Olympiad Society of Pakistan</p>
       <h1 class="split display">From Pakistani classrooms to the world's <em>olympiads.</em></h1>
       <p class="sub">We help school students in Pakistan take part in international academic olympiads, from first questions to contest day.</p>
@@ -71,23 +86,9 @@
       </div>
     </div>
 
-    <div class="band b2" data-a="0.36" data-b="0.66" data-fx="drift">
-      <p class="kicker mono chip">Who we are</p>
-      <h2 class="split display">We handle the information, registration and guidance.</h2>
-      <p class="sub">So students can focus on the problems.</p>
-    </div>
-
-    <div class="band b4" data-a="0.72" data-b="1" data-fx="rise">
-      <p class="kicker mono chip">Coming to Pakistan</p>
-      <h2 class="split display">Choose your olympiad.</h2>
-      <div class="cta-row">
-        <a class="btn world-btn ai" href="#enter-ai"><span class="dot"></span>Artificial Intelligence</a>
-        <a class="btn world-btn chem" href="#enter-chem"><span class="dot"></span>Chemistry</a>
-      </div>
-    </div>
-
-    <div class="scroll-cue mono" aria-hidden="true"><span></span>Scroll</div>
-    <a class="skip-intro mono" href="#worlds">Skip intro <span aria-hidden="true">↓</span></a>
+    <button class="skip-intro mono" type="button" id="skipFilm">Skip intro <span aria-hidden="true">→</span></button>
+    <button class="replay-intro mono" type="button" data-replay>Replay intro <span aria-hidden="true">↺</span></button>
+    <a class="hero-down" href="#worlds" aria-label="Go to the olympiads"><span aria-hidden="true"></span></a>
   </div>
 </section>
 
@@ -122,7 +123,7 @@
 </section>
 
 <section class="wsec wsec-ai" id="world-ai" data-olympiad="ai" style="--w:#3DD6F5;--w2:#1B6FA8" aria-labelledby="ai-h">
-  <div class="wsec-bg" data-parallax="0.16"><img src="assets/4-ai-lab.jpg" alt="" loading="lazy" width="1920" height="1080"></div>
+  <div class="wsec-bg"><img src="assets/4-ai-lab.jpg" alt="" loading="lazy" width="1920" height="1080"></div>
   <canvas class="wsec-fx" data-fx="net" aria-hidden="true"></canvas>
   <div class="wsec-intro reveal">
     <p class="mono world-tag"><span class="dot"></span>Olympiad 01 · APOAI · Artificial Intelligence</p>
@@ -208,7 +209,7 @@
 </section>
 
 <section class="wsec wsec-chem" id="world-chem" data-olympiad="chemistry" style="--w:#E9508A;--w2:#8A2E6B" aria-labelledby="chem-h">
-  <div class="wsec-bg" data-parallax="0.16"><img src="assets/5-chemistry-lab.jpg" alt="" loading="lazy" width="1920" height="1080"></div>
+  <div class="wsec-bg"><img src="assets/5-chemistry-lab.jpg" alt="" loading="lazy" width="1920" height="1080"></div>
   <canvas class="wsec-fx" data-fx="hex" aria-hidden="true"></canvas>
   <div class="wsec-intro reveal">
     <p class="mono world-tag"><span class="dot"></span>Olympiad 02 · IMChO · Chemistry</p>
@@ -452,7 +453,7 @@
     <div><p class="c-foot-k mono">Follow us</p><p><span class="ph">[Instagram]</span> · <span class="ph">[Facebook]</span> · <span class="ph">[LinkedIn]</span></p></div>
   </div>
   <div class="c-foot-bottom">
-    <ul class="mono"><li><a href="#about">About</a></li><li><a href="#worlds">Olympiads</a></li><li><a href="#faq">FAQ</a></li><li><a href="register.html">Register</a></li><li><a href="admin.html">Team login</a></li></ul>
+    <ul class="mono"><li><a href="#about">About</a></li><li><a href="#worlds">Olympiads</a></li><li><a href="#faq">FAQ</a></li><li><a href="register.html">Register</a></li><li><a href="admin.html">Team login</a></li><li><a href="#top" data-replay>Replay intro</a></li></ul>
     <p class="small">Illustrations are AI-generated concept art. Text in [brackets] will be filled in soon. © 2026 Olympiad Society of Pakistan.</p>
   </div>
 </footer>
@@ -463,5 +464,6 @@
 <script src="main.js"></script>
 <script src="worlds.js"></script>
 <script src="labs.js"></script>
+<script src="pi.js"></script>
 </body>
 </html>

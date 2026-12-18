@@ -87,7 +87,7 @@ a{color:inherit}
 .band .sub{font-size:clamp(1rem,1.5vw,1.2rem);max-width:46ch;margin:18px 0 0;color:#E7E3F2}
 .band .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .b1{opacity:1}
-.b2{top:30%}
+.b2{top:50%}
 .b3{left:auto;right:var(--pad);text-align:right;top:34%}
 .b3 .sub{margin-left:auto}
 .b3::before{background:radial-gradient(ellipse 72% 66% at 60% 50%,rgba(6,8,22,.8) 0%,rgba(6,8,22,.55) 46%,rgba(6,8,22,0) 78%)}
@@ -270,18 +270,6 @@ details p{margin:0 0 24px;color:var(--muted-light);max-width:60ch}
 .foot a{text-decoration:none}.foot a:hover{color:var(--spark)}
 .small{grid-column:1/-1;font-size:.68rem;opacity:.75;text-transform:none;letter-spacing:.02em;border-top:1px solid rgba(185,188,214,.12);padding-top:20px}
 
-/* ===== static hero gate (must match JS GATES exactly) ===== */
-@media (max-width: 720px), (orientation: portrait) and (max-width: 1024px), (orientation: portrait) and (pointer: coarse), (orientation: landscape) and (pointer: coarse) and (max-height: 560px), (prefers-reduced-motion: reduce){
-  .hero{height:auto}
-  .stage{position:relative;height:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:110px var(--pad) 60px}
-  .stage video,.ring,.scroll-cue,.skip-intro,.b2,.b3{display:none}
-  .poster{background-image:url("assets/3-hero-olympiad-arena.jpg")}
-  .scrim{background:linear-gradient(180deg,rgba(10,12,30,.55) 0%,rgba(10,12,30,.35) 30%,rgba(10,12,30,.82) 70%,rgba(10,12,30,.95) 100%)}
-  .band{position:relative;left:auto;right:auto;top:auto;transform:none;opacity:1!important;max-width:none;text-align:left}
-  .band *{--k:1!important}
-  .b4{margin-top:30px}
-  .b4 .cta-row{justify-content:flex-start}
-}
 @media (max-width:900px){
   .nav-links{display:none}
   .world,.world-chem{grid-template-columns:1fr}

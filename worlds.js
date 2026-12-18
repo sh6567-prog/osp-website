@@ -183,38 +183,40 @@ $$('.wsec-fx').forEach(cv => {
   $$('.stats').forEach(s => io.observe(s));
 })();
 
-/* =============== scroll-pinned scenes share one scroll handler =============== */
-const scenes = [];
+/* =============== self-playing scenes: each one starts when it comes into view =============== */
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
-const progress = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); };
-const PIN = matchMedia('(max-width: 900px), (prefers-reduced-motion: reduce)');
-let sRaf = null;
-function runScenes() { sRaf = null; scenes.forEach(f => f()); }
-addEventListener('scroll', () => { if (!sRaf) sRaf = requestAnimationFrame(runScenes); }, { passive: true });
-addEventListener('resize', () => { if (!sRaf) sRaf = requestAnimationFrame(runScenes); });
-PIN.addEventListener('change', runScenes);
+const whenSeen = (el, fn, th = 0.35) => new IntersectionObserver((es, o) => es.forEach(e => fn(e.isIntersecting, o)), { threshold: th }).observe(el);
 
-/* =============== APOAI journey: a horizontal track driven by vertical scroll =============== */
+/* =============== APOAI journey: the five stops slide past on their own =============== */
 $$('.journey').forEach(j => {
   const track = $('.j-track', j), stops = $$('.j-stop', track), bar = $('.j-bar i', j), vp = $('.j-viewport', j);
-  const L = ['Step one: get picked for the national team.', 'Four contestants. One flag.', 'Practice round first. Breathe.', 'Six hours. Just you and the data.', 'And this is where medals happen!'];
-  let lastActive = -1;
-  scenes.push(() => {
-    if (PIN.matches) { track.style.transform = ''; stops.forEach(s => s.classList.add('on')); return; }
-    const p = progress(j);
-    const max = Math.max(0, track.scrollWidth - vp.clientWidth);
-    track.style.transform = `translate3d(${(-p * max).toFixed(1)}px,0,0)`;
-    bar.style.transform = `scaleX(${p.toFixed(4)})`;
-    const active = Math.min(stops.length - 1, Math.floor(p * stops.length * 0.999));
-    stops.forEach((s, i) => { s.classList.toggle('on', i <= active); s.classList.toggle('now', i === active); });
-    if (active !== lastActive && p > 0.02 && p < 0.99) {
-      lastActive = active;
-      say(L[active], 3200); if (active === 4) window.Pi && Pi.cheer();
-    }
-  });
+  const ctl = document.createElement('div'); ctl.className = 'j-ctl';
+  ctl.innerHTML = `<button type="button" class="j-prev" aria-label="Previous stop">←</button><span class="j-dots">${stops.map((s, i) => `<button type="button" aria-label="Stop ${i + 1}"></button>`).join('')}</span><button type="button" class="j-next" aria-label="Next stop">→</button>`;
+  $('.j-sticky', j).appendChild(ctl);
+  const dots = $$('.j-dots button', ctl);
+  let active = 0, timer = null, seen = false, hover = false;
+  const show = i => {
+    active = (i + stops.length) % stops.length;
+    const s = stops[active], max = Math.max(0, track.scrollWidth - vp.clientWidth);
+    const x = Math.min(max, Math.max(0, s.offsetLeft - (vp.clientWidth - s.offsetWidth) / 2));
+    track.style.transform = `translate3d(${-x}px,0,0)`;
+    bar.style.transform = `scaleX(${((active + 1) / stops.length).toFixed(3)})`;
+    stops.forEach((s2, k) => { s2.classList.toggle('on', k <= active); s2.classList.toggle('now', k === active); });
+    dots.forEach((d, k) => d.classList.toggle('on', k === active));
+    j.dispatchEvent(new CustomEvent('osp:stop', { detail: active, bubbles: true }));
+  };
+  const run = () => { clearInterval(timer); timer = null; if (seen && !hover && !RM.matches) timer = setInterval(() => show(active + 1), 3600); };
+  $('.j-prev', ctl).onclick = () => { show(active - 1); run(); };
+  $('.j-next', ctl).onclick = () => { show(active + 1); run(); };
+  dots.forEach((d, k) => d.onclick = () => { show(k); run(); });
+  j.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hover = true; run(); } });
+  j.addEventListener('pointerleave', () => { hover = false; run(); });
+  whenSeen(j, on => { seen = on; run(); }, 0.4);
+  addEventListener('resize', () => show(active));
+  show(0);
 });
 
-/* =============== Mendeleev route: the line draws itself as you scroll through 30 years =============== */
+/* =============== Mendeleev route: the line draws itself through 30 years =============== */
 (() => {
   const R = $('.route'); if (!R) return;
   const D = [[1997,'Yerevan, Armenia',8,48],[1998,'Issyk-Kul, Kyrgyzstan',12,68],[1999,'Minsk, Belarus',11,65],[2000,'Baku, Azerbaijan',10,54],[2001,'Moscow, Russia',13,80],[2002,'Almaty, Kazakhstan',14,85],[2003,'Pushchino, Russia',12,76],[2004,'Chișinău, Moldova',14,77],[2005,'Dushanbe, Tajikistan',15,87],[2006,'Yerevan, Armenia',15,82],[2007,'Minsk, Belarus',16,91],[2008,'Tashkent, Uzbekistan',15,85],[2009,'Ashgabat, Turkmenistan',13,87],[2010,'Baku, Azerbaijan',14,87],[2011,'Moscow, Russia',15,96],[2012,'Astana, Kazakhstan',18,112],[2013,'Tashkent, Uzbekistan',17,118],[2014,'Moscow, Russia',16,104],[2015,'Yerevan, Armenia',15,95],[2016,'Moscow, Russia',21,114],[2017,'Astana, Kazakhstan',20,120],[2018,'Minsk, Belarus',22,135],[2019,'Saint Petersburg, Russia',28,150],[2020,'Online',27,130],[2021,'Online',28,145],[2022,'Tashkent, Uzbekistan',16,91],[2023,'Astana, Kazakhstan',21,113],[2024,'Shenzhen, China',30,151],[2025,'Belo Horizonte, Brazil',40,188],[2026,'Moscow, Russia',37,161]];
@@ -229,13 +231,11 @@ $$('.journey').forEach(j => {
   dots.innerHTML = pts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="5" class="${D[i][1] === 'Online' ? 'online' : ''}"/>`).join('');
   const len = line.getTotalLength(); line.style.strokeDasharray = len;
   const year = $('.r-year', R), city = $('.r-city', R), meta = $('.r-meta', R), dotEls = $$('circle', dots);
-  let last = -1;
-  scenes.push(() => {
-    const p = PIN.matches ? 1 : clamp(progress(R) * 1.08);
+  let last = -1, t0 = 0, raf = null;
+  const draw = p => {
     const f = p * (n - 1), i = Math.min(n - 1, Math.round(f));
     const a = Math.floor(f), b = Math.min(n - 1, a + 1), t = f - a;
     const hx = pts[a][0] + (pts[b][0] - pts[a][0]) * t, hy = pts[a][1] + (pts[b][1] - pts[a][1]) * t;
-    // the path is a polyline, so its length up to the head is the sum of the segments drawn so far
     let drawn = 0; for (let k = 0; k < a; k++) drawn += Math.hypot(pts[k + 1][0] - pts[k][0], pts[k + 1][1] - pts[k][1]);
     drawn += Math.hypot(hx - pts[a][0], hy - pts[a][1]);
     line.style.strokeDashoffset = Math.max(0, len - drawn).toFixed(1);
@@ -246,57 +246,39 @@ $$('.journey').forEach(j => {
       last = i; const d = D[i];
       year.textContent = d[0]; city.textContent = d[1]; meta.textContent = `${d[2]} countries · ${d[3]} students`;
       R.classList.remove('flash'); void R.offsetWidth; R.classList.add('flash');
-      if (!PIN.matches) {
-        if (d[0] === 2020) say('In 2020 it went online. Chemistry did not stop.', 3000);
-        else if (d[0] === 2025) { say('Brazil 2025: forty countries! The biggest yet.', 3200); window.Pi && Pi.mood('wow', 2200); }
-        else if (d[0] === 2026) say('Sixty editions. Pakistan could be in the next one.', 3600);
-      }
     }
-  });
+  };
+  const DUR = 7500;
+  const step = now => { raf = null; const p = clamp((now - t0) / DUR); draw(1 - Math.pow(1 - p, 1.6)); if (p < 1) raf = requestAnimationFrame(step); else R.classList.add('drawn'); };
+  const start = () => { if (raf) cancelAnimationFrame(raf); R.classList.remove('drawn'); t0 = performance.now(); raf = requestAnimationFrame(step); };
+  const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'r-replay mono'; btn.textContent = 'Replay ↺';
+  btn.onclick = start; $('.r-sticky', R).appendChild(btn);
+  draw(0);
+  if (RM.matches) draw(1);
+  else whenSeen(R, (on, o) => { if (on) { o.disconnect(); start(); } }, 0.45);
 })();
 
-/* =============== door fly-throughs: scroll scrubs the camera through each doorway =============== */
-const DOOR_STATIC = ['(max-width: 720px)', '(orientation: portrait) and (max-width: 1024px)', '(orientation: portrait) and (pointer: coarse)',
-  '(orientation: landscape) and (pointer: coarse) and (max-height: 560px)', '(prefers-reduced-motion: reduce)'].map(q => matchMedia(q));
-const doorStatic = () => DOOR_STATIC.some(m => m.matches);
+/* =============== doors: the fly-through plays by itself each time a door comes into view =============== */
+const SMALL = matchMedia('(max-width: 760px)').matches;
 $$('.door').forEach(d => {
-  const v = $('video', d), cap = $('.door-cap', d);
-  let ready = false, loading = false, want = 0, seeking = false, shown = 0, lerpRaf = null;
+  const v = $('video', d);
+  let loaded = false;
   const load = () => {
-    if (loading || doorStatic()) return; loading = true;
-    fetch(d.dataset.src).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(b => {
-      v.src = URL.createObjectURL(b);
-      v.addEventListener('loadeddata', () => { ready = true; d.classList.add('ready'); runScenes(); }, { once: true });
-      v.load();
-    }).catch(() => { loading = false; });
+    if (loaded || RM.matches) return; loaded = true;
+    v.src = SMALL ? d.dataset.src.replace('.mp4', '-m.mp4') : d.dataset.src;
+    v.preload = 'auto'; v.muted = true; v.playsInline = true;
+    v.addEventListener('loadeddata', () => d.classList.add('ready'), { once: true });
+    v.load();
   };
-  new IntersectionObserver(es => { if (es[0].isIntersecting) load(); }, { rootMargin: '150% 0px' }).observe(d);
-  const seek = () => {
-    if (!ready || seeking) return;
-    if (Math.abs(shown - v.currentTime) < 0.02) return;
-    seeking = true; v.currentTime = shown;
-  };
-  v.addEventListener('seeked', () => { seeking = false; seek(); });
-  v.addEventListener('error', () => { seeking = false; });
-  const step = () => {
-    lerpRaf = null;
-    shown += (want - shown) * 0.18;
-    if (Math.abs(want - shown) < 0.004) shown = want;
-    seek();
-    if (shown !== want) lerpRaf = requestAnimationFrame(step);
-  };
-  DOOR_STATIC.forEach(m => m.addEventListener('change', () => { d.classList.toggle('static', doorStatic()); load(); runScenes(); }));
-  d.classList.toggle('static', doorStatic());
-  scenes.push(() => {
-    if (doorStatic()) { cap.style.opacity = ''; cap.style.transform = ''; return; }
-    const p = progress(d);
-    want = p * Math.max(0, (v.duration || 6) - 0.05);
-    if (!lerpRaf) lerpRaf = requestAnimationFrame(step);
-    const k = clamp(1 - p / 0.4);
-    cap.style.opacity = k.toFixed(3);
-    cap.style.transform = `translate3d(0,${((1 - k) * -40).toFixed(1)}px,0) scale(${(1 + (1 - k) * 0.08).toFixed(3)})`;
-  });
+  new IntersectionObserver(es => { if (es[0].isIntersecting) load(); }, { rootMargin: '120% 0px' }).observe(d);
+  v.addEventListener('ended', () => { d.classList.add('arrived'); d.classList.remove('playing'); });
+  whenSeen(d, on => {
+    if (RM.matches) { d.classList.add('static', 'arrived'); return; }
+    if (on) {
+      d.classList.remove('arrived'); d.classList.add('playing');
+      try { v.currentTime = 0; } catch (e) {}
+      const pr = v.play(); if (pr && pr.catch) pr.catch(() => d.classList.add('static', 'arrived'));
+    }
+  }, 0.55);
 });
-
-runScenes();
 })();

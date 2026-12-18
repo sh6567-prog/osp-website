@@ -1,5 +1,5 @@
 /* ===== OSP sub-pages: registration portal, olympiad page, team admin ===== */
-.subpage{background:#0A0F2C;color:var(--text-light)}
+.subpage{background:transparent;color:var(--text-light)}
 .subpage main{padding:clamp(110px,12vw,150px) var(--pad) clamp(70px,8vw,110px);min-height:80vh}
 .subpage .env-glow{opacity:.7}
 .subpage .lede{color:#CFD2E6;opacity:1}
@@ -178,3 +178,12 @@ label.inline select{width:auto;min-width:180px}
 @media (max-width:1000px){.o-journey{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.o-top,.o-rounds,.o-journey{grid-template-columns:minmax(0,1fr)}.o-art{order:-1;aspect-ratio:16/9}}
 body:not(.in-intro) .pi-guide,body:not(.in-intro) .pi-trail{display:none!important}
+
+/* vibrant backdrop, matching the home page */
+.env{background:radial-gradient(70% 60% at 85% 10%,rgba(61,214,245,.35),transparent 70%),radial-gradient(60% 50% at 10% 90%,rgba(233,80,138,.28),transparent 70%),linear-gradient(160deg,#2433A8 0%,#3B2C9E 50%,#155E96 100%)}
+body{background:#2433A8}
+.nav.solid{background:rgba(30,40,140,.82)}
+.foot{background:#0B3D2C}
+.opage .lede,.o-journey p,.o-rounds p,.o-tip,.o-chart-cap{color:#EEF1FF}
+.opage .facts dt,.opage .stat span,.opage .world-note{color:rgba(238,241,255,.8)}
+.opage .stat,.o-journey li,.o-rounds article,.o-chart{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
