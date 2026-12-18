@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Register · Olympiad Society of Pakistan</title>
+<meta name="claude:search" content="The Olympiad Society of Pakistan registration portal: a four-step form where Pakistani students pick an olympiad, enter their details and school, and a parent confirms.">
+<meta name="theme-color" content="#0E1330">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,4 56,18 56,46 32,60 8,46 8,18' fill='%230E1330' stroke='%23FFB547' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%23F4EFE4'/%3E%3Ccircle cx='34' cy='32' r='5' fill='%230E1330'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body class="subpage page-register">
+<a class="skip" href="#main">Skip to content</a>
+<div class="env" aria-hidden="true"><div class="env-glow"></div><div class="env-grain"></div></div>
+<div class="pi-guide" id="pi">
+  <div class="pi-bubble" id="piSay" aria-hidden="true">This way. Scroll to begin.</div>
+  <svg class="pi-body" viewBox="0 0 100 100" aria-hidden="true">
+    <defs>
+      <radialGradient id="piCore" cx="50%" cy="45%" r="60%">
+        <stop offset="0" stop-color="#FFD27A"/><stop offset="1" stop-color="#C9822A"/>
+      </radialGradient>
+    </defs>
+    <polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="#1B2150" stroke="#FFB547" stroke-width="2.5"/>
+    <polygon points="50,4 90,27 50,40 10,27" fill="#2A3270"/>
+    <polygon points="10,27 50,40 30,72 10,73" fill="#222A62"/>
+    <polygon points="90,27 90,73 70,72 50,40" fill="#141A45"/>
+    <polygon points="50,40 70,72 30,72" fill="url(#piCore)" opacity=".9"/>
+    <polygon points="30,72 70,72 50,96 10,73" fill="#1B2150"/>
+    <polygon points="70,72 90,73 50,96" fill="#10153A"/>
+    <g class="pi-lines" stroke="#FFB547" stroke-width="1.2" fill="none" opacity=".85">
+      <path d="M50 4 L50 40 L10 27 M50 40 L90 27 M50 40 L30 72 L10 73 M50 40 L70 72 L90 73 M30 72 L70 72 M30 72 L50 96 L70 72"/>
+    </g>
+    <g class="pi-eye">
+      <circle cx="50" cy="52" r="13" fill="#F4EFE4"/>
+      <circle class="pi-pupil" cx="50" cy="52" r="6.5" fill="#0E1330"/>
+      <circle class="pi-glint" cx="47.5" cy="49.5" r="2" fill="#fff"/>
+      <rect class="pi-lid" x="36" y="37" width="28" height="0" fill="#2A3270"/>
+    </g>
+  </svg>
+</div>
+
+<header class="nav solid" id="nav">
+  <a class="brand" href="index.html" aria-label="Olympiad Society of Pakistan, home">
+    <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+      <ellipse cx="24" cy="24" rx="21" ry="8" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(-24 24 24)"/>
+      <circle cx="24" cy="24" r="8" fill="#1FA67A"/>
+      <circle cx="42" cy="15" r="3" fill="#FFB547"/>
+    </svg>
+    <span class="brand-text"><b>OSP</b><span>Olympiad Society of Pakistan</span></span>
+  </a>
+  <nav aria-label="Main">
+    <ul class="nav-links">
+      <li><a href="index.html#worlds">Olympiads</a></li>
+      <li><a href="index.html#how">How it works</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#faq">FAQ</a></li>
+    </ul>
+  </nav>
+  <a class="btn btn-spark nav-cta" href="register.html">Register now</a>
+</header>
+<main id="main">
+<section class="portal" aria-labelledby="reg-h">
+  <div class="portal-head" data-pi="register">
+    <p class="kicker mono">Registration portal</p>
+    <h1 id="reg-h" class="display">Your olympiad starts here.</h1>
+    <p class="lede">Four short steps. Our team contacts every registered student with the Pakistan selection details.</p>
+    <p class="demo-note mono" id="demoNote" hidden>Preview mode: this form is not connected to the database yet, so nothing you enter is saved.</p>
+  </div>
+
+  <ol class="steps-bar mono" aria-label="Progress">
+    <li class="on" data-s="1"><span>1</span>Olympiad</li>
+    <li data-s="2"><span>2</span>About you</li>
+    <li data-s="3"><span>3</span>School</li>
+    <li data-s="4"><span>4</span>Parent</li>
+  </ol>
+
+  <form class="reg" id="reg" novalidate>
+    <fieldset class="step on" data-step="1">
+      <legend class="display">Which olympiad?</legend>
+      <p class="hint">Pick one or more. You can change this later with our team.</p>
+      <div class="olys" id="olyChoices" role="group" aria-label="Olympiads"></div>
+    </fieldset>
+
+    <fieldset class="step" data-step="2">
+      <legend class="display">About you</legend>
+      <div class="grid2">
+        <label><span class="mono">Full name</span><input id="r-name" name="student_name" autocomplete="name" required maxlength="120"></label>
+        <label><span class="mono">Email</span><input id="r-email" name="email" type="email" autocomplete="email" required maxlength="200"></label>
+        <label><span class="mono">Phone (optional)</span><input id="r-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="03xx xxxxxxx"></label>
+        <label><span class="mono">Date of birth</span><input id="r-dob" name="date_of_birth" type="date" required></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="step" data-step="3">
+      <legend class="display">Your school</legend>
+      <div class="grid2">
+        <label><span class="mono">Grade</span>
+          <select id="r-grade" name="grade" required>
+            <option value="">Choose…</option>
+            <option>Grade 6</option><option>Grade 7</option><option>Grade 8</option>
+            <option>Grade 9</option><option>Grade 10</option><option>O Level</option>
+            <option>Grade 11</option><option>Grade 12</option><option>A Level</option><option>Other</option>
+          </select></label>
+        <label><span class="mono">School</span><input id="r-school" name="school" required maxlength="160" autocomplete="organization"></label>
+        <label><span class="mono">City</span><input id="r-city" name="city" required maxlength="80" autocomplete="address-level2"></label>
+        <label><span class="mono">How did you hear about us?</span>
+          <select id="r-heard" name="heard_from">
+            <option value="">Choose…</option>
+            <option>My school or teacher</option><option>A friend</option><option>Instagram</option>
+            <option>Facebook</option><option>WhatsApp</option><option>Other</option>
+          </select></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="step" data-step="4">
+      <legend class="display">A parent or guardian</legend>
+      <div class="grid2">
+        <label><span class="mono">Parent or guardian name</span><input id="r-pname" name="parent_name" required maxlength="120"></label>
+        <label><span class="mono">Parent phone</span><input id="r-pphone" name="parent_phone" type="tel" required maxlength="30" placeholder="03xx xxxxxxx"></label>
+      </div>
+      <label class="consent"><input id="r-consent" type="checkbox" name="parent_consent" required>
+        <span>I am the parent or guardian and I agree that OSP may contact us about olympiad selection. Details are only used for this purpose.</span></label>
+      <label class="hp" aria-hidden="true">Website<input id="r-website" name="website" tabindex="-1" autocomplete="off"></label>
+      <div class="review" id="review"></div>
+    </fieldset>
+
+    <p class="form-msg" id="regMsg" role="status" aria-live="polite"></p>
+    <div class="reg-nav">
+      <button type="button" class="btn btn-line light" id="regBack" hidden>Back</button>
+      <button type="button" class="btn btn-spark" id="regNext">Next</button>
+      <button type="submit" class="btn btn-spark" id="regSubmit" hidden>Submit registration</button>
+    </div>
+  </form>
+
+  <div class="reg-done" id="regDone" hidden tabindex="-1">
+    <p class="kicker mono">Registered</p>
+    <h2 class="display">Shabash, <span id="doneName"></span>!</h2>
+    <p class="lede" id="doneText"></p>
+    <a class="btn btn-spark" href="index.html">Back to the site</a>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="foot-inner">
+    <div><b class="display">OSP</b><p>Olympiad Society of Pakistan</p></div>
+    <ul class="mono"><li><a href="index.html#worlds">Olympiads</a></li><li><a href="index.html#about">About</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="admin.html">Team login</a></li></ul>
+    <p class="mono small">Statistics, fees and dates in [brackets] are placeholders until confirmed. © 2026 Olympiad Society of Pakistan.</p>
+  </div>
+</footer>
+<script src="assets/vendor/supabase.js"></script>
+<script src="config.js"></script>
+<script src="osp-data.js"></script>
+<script src="pi.js"></script>
+<script src="register.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

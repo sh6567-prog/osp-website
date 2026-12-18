@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team admin · Olympiad Society of Pakistan</title>
+<meta name="claude:search" content="The Olympiad Society of Pakistan team admin: sign in, add and edit olympiads shown on the site, and review student registrations.">
+<meta name="theme-color" content="#0E1330">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,4 56,18 56,46 32,60 8,46 8,18' fill='%230E1330' stroke='%23FFB547' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%23F4EFE4'/%3E%3Ccircle cx='34' cy='32' r='5' fill='%230E1330'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body class="subpage page-admin">
+<a class="skip" href="#main">Skip to content</a>
+<div class="env" aria-hidden="true"><div class="env-glow"></div><div class="env-grain"></div></div>
+
+<header class="nav solid" id="nav">
+  <a class="brand" href="index.html" aria-label="Olympiad Society of Pakistan, home">
+    <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+      <ellipse cx="24" cy="24" rx="21" ry="8" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(-24 24 24)"/>
+      <circle cx="24" cy="24" r="8" fill="#1FA67A"/>
+      <circle cx="42" cy="15" r="3" fill="#FFB547"/>
+    </svg>
+    <span class="brand-text"><b>OSP</b><span>Olympiad Society of Pakistan</span></span>
+  </a>
+  <nav aria-label="Main">
+    <ul class="nav-links">
+      <li><a href="index.html#worlds">Olympiads</a></li>
+      <li><a href="index.html#how">How it works</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#faq">FAQ</a></li>
+    </ul>
+  </nav>
+  <span class="nav-cta"></span>
+</header>
+<main id="main">
+<section class="admin" aria-labelledby="adm-h">
+  <div class="adm-top">
+    <div>
+      <p class="kicker mono">OSP team</p>
+      <h1 id="adm-h" class="display">Admin</h1>
+    </div>
+    <div class="adm-user" id="admUser" hidden><span class="mono" id="admEmail"></span><button class="btn btn-line light" id="admOut" type="button">Sign out</button></div>
+  </div>
+
+  <p class="demo-note mono" id="admDemo" hidden>Not connected yet: add your Supabase Project URL and publishable key to config.js, then sign in here. Until then this page only shows how admin will look.</p>
+
+  <form class="adm-login card" id="admLogin" novalidate>
+    <h2 class="display">Sign in</h2>
+    <label><span class="mono">Email</span><input id="a-email" type="email" autocomplete="username" required></label>
+    <label><span class="mono">Password</span><input id="a-pass" type="password" autocomplete="current-password" required></label>
+    <button class="btn btn-spark" type="submit">Sign in</button>
+    <p class="form-msg" id="admLoginMsg" role="status" aria-live="polite"></p>
+  </form>
+
+  <div class="adm-app" id="admApp" hidden>
+    <div class="tabs" role="tablist">
+      <button role="tab" class="tab on" id="tabO" aria-selected="true" aria-controls="panelO" type="button">Olympiads</button>
+      <button role="tab" class="tab" id="tabR" aria-selected="false" aria-controls="panelR" type="button">Registrations <span class="count mono" id="regCount"></span></button>
+    </div>
+
+    <div class="panel" id="panelO" role="tabpanel" aria-labelledby="tabO">
+      <div class="panel-bar">
+        <p class="hint">Published olympiads appear on the site at once: the orbit, the competitions table, the registration form and their own page.</p>
+        <button class="btn btn-spark" id="addO" type="button">Add olympiad</button>
+      </div>
+      <div class="olist" id="olist"></div>
+
+      <form class="oform card" id="oform" hidden novalidate>
+        <h2 class="display" id="oformH">Add olympiad</h2>
+        <div class="grid3">
+          <label><span class="mono">Full name</span><input name="name" required maxlength="160" placeholder="International Physics Olympiad"></label>
+          <label><span class="mono">Short name</span><input name="short_name" required maxlength="20" placeholder="IPhO"></label>
+          <label><span class="mono">Subject</span><input name="subject" required maxlength="60" placeholder="Physics"></label>
+          <label><span class="mono">Web address name</span><input name="slug" required pattern="[a-z0-9-]{2,40}" maxlength="40" placeholder="physics"></label>
+          <label><span class="mono">Colour</span><input name="color" type="color" value="#1FA67A"></label>
+          <label><span class="mono">Order on site</span><input name="sort_order" type="number" value="100"></label>
+          <label><span class="mono">Status</span><select name="status"><option value="open">Open</option><option value="coming_soon">Coming soon</option><option value="closed">Closed</option></select></label>
+          <label><span class="mono">Status label</span><input name="status_note" maxlength="60" placeholder="Being brought to Pakistan"></label>
+          <label><span class="mono">Next edition</span><input name="next_edition" maxlength="80" placeholder="July 2027 · Paris"></label>
+          <label><span class="mono">Who can enter</span><input name="eligibility" maxlength="120"></label>
+          <label><span class="mono">OSP deadline</span><input name="osp_deadline" maxlength="80"></label>
+          <label><span class="mono">OSP fee</span><input name="osp_fee" maxlength="80"></label>
+        </div>
+        <label><span class="mono">Big headline</span><input name="headline" maxlength="80" placeholder="Bend the laws of motion."></label>
+        <label><span class="mono">Summary</span><textarea name="summary" rows="3" maxlength="800"></textarea></label>
+        <div class="grid2">
+          <label><span class="mono">Official website</span><input name="official_url" type="url" maxlength="200" placeholder="https://"></label>
+          <label><span class="mono">Source note</span><input name="source_note" maxlength="200" placeholder="Source: official site. Not yet a confirmed partner."></label>
+        </div>
+        <div class="rows-editor">
+          <div class="re-head"><span class="mono">Numbers (up to 4)</span><button class="btn btn-line light sm" type="button" data-add="stats">Add number</button></div>
+          <div id="statsRows"></div>
+        </div>
+        <div class="rows-editor">
+          <div class="re-head"><span class="mono">Steps (selection to medals)</span><button class="btn btn-line light sm" type="button" data-add="steps">Add step</button></div>
+          <div id="stepsRows"></div>
+        </div>
+        <label class="consent"><input name="published" type="checkbox"><span>Published (show it on the website)</span></label>
+        <p class="form-msg" id="oformMsg" role="status" aria-live="polite"></p>
+        <div class="reg-nav">
+          <button class="btn btn-line light" type="button" id="oCancel">Cancel</button>
+          <button class="btn btn-line light danger" type="button" id="oDelete" hidden>Delete</button>
+          <button class="btn btn-spark" type="submit">Save</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel" id="panelR" role="tabpanel" aria-labelledby="tabR" hidden>
+      <div class="panel-bar">
+        <label class="inline"><span class="mono">Olympiad</span><select id="rFilter"><option value="">All</option></select></label>
+        <button class="btn btn-line light" id="rExport" type="button">Download CSV</button>
+      </div>
+      <div class="rtable-wrap"><table class="rtable" id="rtable">
+        <thead><tr><th>Date</th><th>Student</th><th>Contact</th><th>Grade · school</th><th>Olympiads</th><th>Parent</th><th>Status</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <p class="hint" id="rEmpty" hidden>No registrations yet.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="foot-inner">
+    <div><b class="display">OSP</b><p>Olympiad Society of Pakistan</p></div>
+    <ul class="mono"><li><a href="index.html#worlds">Olympiads</a></li><li><a href="index.html#about">About</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="admin.html">Team login</a></li></ul>
+    <p class="mono small">Statistics, fees and dates in [brackets] are placeholders until confirmed. © 2026 Olympiad Society of Pakistan.</p>
+  </div>
+</footer>
+<script src="assets/vendor/supabase.js"></script>
+<script src="config.js"></script>
+<script src="osp-data.js"></script>
+
+<script src="admin.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

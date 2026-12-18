@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olympiad Society of Pakistan · Curiosity Changes Everything</title>
+<meta name="claude:search" content="A cinematic scroll-driven website for the Olympiad Society of Pakistan. Visitors scroll down from space into an olympiad arena, follow a one-eyed geometric guide to the AI and Chemistry olympiad worlds, and leave their details to hear when registration opens. Illustrated, deep navy and green, like an interactive student competition launch site.">
+<meta name="description" content="The Olympiad Society of Pakistan connects Pakistani students with international academic olympiads. Discover your potential, challenge your intellect, and represent Pakistan on the global academic stage.">
+<meta name="theme-color" content="#0E1330">
+<!-- DEPLOY STEP: set og:url and og:image to absolute URLs on the live domain -->
+<meta property="og:title" content="Olympiad Society of Pakistan">
+<meta property="og:description" content="Curiosity changes everything. Represent Pakistan on the global academic stage.">
+<meta property="og:image" content="assets/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,4 56,18 56,46 32,60 8,46 8,18' fill='%230E1330' stroke='%23FFB547' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%23F4EFE4'/%3E%3Ccircle cx='34' cy='32' r='5' fill='%230E1330'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- one fixed environment layer behind everything -->
+<div class="env" aria-hidden="true">
+  <canvas class="env-stars" id="stars"></canvas>
+  <div class="env-glow"></div>
+  <div class="env-grain"></div>
+</div>
+
+<!-- the guide: Pi follows the visitor through the whole site -->
+<div class="pi-guide" id="pi">
+  <div class="pi-bubble" id="piSay" aria-hidden="true">This way. Scroll to begin.</div>
+  <svg class="pi-body" viewBox="0 0 100 100" aria-hidden="true">
+    <defs>
+      <radialGradient id="piCore" cx="50%" cy="45%" r="60%">
+        <stop offset="0" stop-color="#FFD27A"/><stop offset="1" stop-color="#C9822A"/>
+      </radialGradient>
+    </defs>
+    <polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="#1B2150" stroke="#FFB547" stroke-width="2.5"/>
+    <polygon points="50,4 90,27 50,40 10,27" fill="#2A3270"/>
+    <polygon points="10,27 50,40 30,72 10,73" fill="#222A62"/>
+    <polygon points="90,27 90,73 70,72 50,40" fill="#141A45"/>
+    <polygon points="50,40 70,72 30,72" fill="url(#piCore)" opacity=".9"/>
+    <polygon points="30,72 70,72 50,96 10,73" fill="#1B2150"/>
+    <polygon points="70,72 90,73 50,96" fill="#10153A"/>
+    <g class="pi-lines" stroke="#FFB547" stroke-width="1.2" fill="none" opacity=".85">
+      <path d="M50 4 L50 40 L10 27 M50 40 L90 27 M50 40 L30 72 L10 73 M50 40 L70 72 L90 73 M30 72 L70 72 M30 72 L50 96 L70 72"/>
+    </g>
+    <g class="pi-eye">
+      <circle cx="50" cy="52" r="13" fill="#F4EFE4"/>
+      <circle class="pi-pupil" cx="50" cy="52" r="6.5" fill="#0E1330"/>
+      <circle class="pi-glint" cx="47.5" cy="49.5" r="2" fill="#fff"/>
+      <rect class="pi-lid" x="36" y="37" width="28" height="0" fill="#2A3270"/>
+    </g>
+  </svg>
+</div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Olympiad Society of Pakistan, home">
+    <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+      <ellipse cx="24" cy="24" rx="21" ry="8" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(-24 24 24)"/>
+      <circle cx="24" cy="24" r="8" fill="#1FA67A"/>
+      <circle cx="42" cy="15" r="3" fill="#FFB547"/>
+    </svg>
+    <span class="brand-text"><b>OSP</b><span>Olympiad Society of Pakistan</span></span>
+  </a>
+  <nav aria-label="Main">
+    <ul class="nav-links">
+      <li><a href="#worlds">Olympiads</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+  </nav>
+  <a class="btn btn-spark nav-cta" href="register.html">Register now</a>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ============ HERO: the scroll journey ============ -->
+<section class="hero" id="top" aria-label="Introduction">
+  <div class="stage" id="stage">
+    <div class="poster" id="poster"></div>
+    <video id="heroVideo" preload="none" muted playsinline aria-hidden="true" tabindex="-1"></video>
+    <div class="scrim" aria-hidden="true"></div>
+    <svg class="ring" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="20" fill="none" stroke="rgba(244,239,228,.18)" stroke-width="3"/>
+      <circle class="ring-fill" cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="126" style="stroke-dashoffset:var(--ld,126)"/>
+    </svg>
+
+    <div class="band b1" data-a="0" data-b="0.2" data-fx="rise">
+      <p class="kicker mono chip">Olympiad Society of Pakistan</p>
+      <h1 class="split display">Curiosity <em>Changes</em> Everything.</h1>
+      <p class="sub">Discover your potential. Challenge your intellect. Represent Pakistan on the global academic stage.</p>
+      <div class="cta-row">
+        <a class="btn btn-spark" href="#worlds">Explore olympiads</a>
+        <a class="btn btn-ghost" href="register.html">Register now</a>
+      </div>
+    </div>
+
+    <div class="band b2" data-a="0.24" data-b="0.46" data-fx="drift">
+      <p class="kicker mono chip">01 · The descent</p>
+      <h2 class="split display">Every champion started as a&nbsp;question.</h2>
+    </div>
+
+    <div class="band b3" data-a="0.5" data-b="0.7" data-fx="depth">
+      <p class="kicker mono chip">02 · The arena</p>
+      <h2 class="split display">Pakistan's students. The world's olympiads.</h2>
+      <p class="sub">We open the doors to international competition, and walk you through every one.</p>
+    </div>
+
+    <div class="band b4" data-a="0.76" data-b="1" data-fx="rise">
+      <p class="kicker mono chip">03 · Your move</p>
+      <h2 class="split display">Choose your olympiad.</h2>
+      <div class="cta-row">
+        <a class="btn world-btn ai" href="#world-ai"><span class="dot"></span>Artificial Intelligence</a>
+        <a class="btn world-btn chem" href="#world-chem"><span class="dot"></span>Chemistry</a>
+      </div>
+    </div>
+
+    <div class="scroll-cue mono" aria-hidden="true"><span></span>Scroll</div>
+  </div>
+</section>
+
+<!-- ============ THE ORBIT ============ -->
+<section class="orbit-sec" id="worlds" aria-labelledby="orbit-h">
+  <div class="orbit-copy reveal">
+    <p class="kicker mono">Olympiads · 2 open now · more coming</p>
+    <h2 id="orbit-h" class="display">Two olympiads are open. Pick yours.</h2>
+    <p class="lede">Artificial Intelligence and Chemistry are open to Pakistani students now. More subjects open as each new olympiad is confirmed. Tap a glowing one to see how it works.</p>
+    <div class="orbit-legend mono" id="orbitLegend">
+      <a href="#world-ai" class="leg ai"><span></span>Artificial Intelligence · open</a>
+      <a href="#world-chem" class="leg chem"><span></span>Chemistry · open</a>
+      <span class="leg soon"><span></span>9 more · coming soon</span>
+    </div>
+  </div>
+  <div class="orbit-stage" data-pi="orbit">
+    <canvas id="orbitCanvas" aria-label="An interactive orbit of eleven subject planets. Artificial Intelligence and Chemistry are lit; the others are marked coming soon." role="img"></canvas>
+    <p class="orbit-tip mono" id="orbitTip" aria-hidden="true">Drag to spin</p>
+  </div>
+</section>
+
+<!-- ============ WORLD 01 · AI ============ -->
+<section class="door door-ai" id="enter-ai" data-pi="door-ai" data-src="assets/door-ai.mp4" style="--w:#3DD6F5" aria-label="Entering the Artificial Intelligence Olympiad">
+  <div class="door-stage">
+    <img class="door-still" src="assets/door-ai-end.jpg" alt="" loading="lazy" width="1600" height="900">
+    <img class="door-poster" src="assets/doors.jpg" alt="" loading="lazy" width="1600" height="900">
+    <video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <div class="door-cap"><p class="kicker mono">Olympiad 01</p><p class="door-title display">Artificial Intelligence</p></div>
+  </div>
+</section>
+
+<section class="wsec wsec-ai" id="world-ai" data-olympiad="ai" style="--w:#3DD6F5;--w2:#1B6FA8" aria-labelledby="ai-h">
+  <div class="wsec-bg" data-parallax="0.16"><img src="assets/4-ai-lab.jpg" alt="" loading="lazy" width="1920" height="1080"></div>
+  <canvas class="wsec-fx" data-fx="net" aria-hidden="true"></canvas>
+  <div class="wsec-intro reveal" data-pi="ai">
+    <p class="mono world-tag"><span class="dot"></span>Olympiad 01 · Artificial Intelligence</p>
+    <h2 id="ai-h" class="display">Teach a machine <span class="hl">to think.</span></h2>
+    <p class="lede">The Asia-Pacific Olympiad in Artificial Intelligence brings secondary-school students from across the region together to solve practical machine-learning and AI tasks, on the same standard as the International Olympiad in AI.</p>
+    <dl class="facts mono">
+      <div><dt>Next edition</dt><dd data-field="next_edition">1–4 May 2027 · Moscow</dd></div>
+      <div><dt>Who can enter</dt><dd data-field="eligibility">Born on or after 1 July 2007</dd></div>
+      <div><dt>Status</dt><dd><span class="pill tbc" data-field="status_note">Being brought to Pakistan</span></dd></div>
+      <div><dt>OSP deadline</dt><dd data-field="osp_deadline">[To be announced]</dd></div>
+    </dl>
+  </div>
+
+  <div class="stats reveal" data-pi="ai-stats">
+    <div class="stat"><b class="display" data-count="128">0</b><span>contestants at the first APOAI</span></div>
+    <div class="stat"><b class="display" data-count="18">0</b><span>countries and regions</span></div>
+    <div class="stat"><b class="display" data-count="10">0</b><span>gold medals awarded</span></div>
+    <div class="stat stat-clock">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" class="track"/><circle cx="50" cy="50" r="44" class="fill" pathLength="100"/></svg>
+      <b class="display"><span data-count="6">0</span>h</b><span>on contest day, solo</span>
+    </div>
+    <p class="src mono">APOAI 2026, hosted by China · Source: apoai.org</p>
+  </div>
+
+  <div class="journey" data-pi="ai-journey" style="--n:5">
+    <div class="j-sticky">
+      <div class="j-head">
+        <p class="kicker mono">Inside APOAI 2027 · the road to Moscow</p>
+        <h3 class="display">Five stops between you and a medal.</h3>
+      </div>
+      <div class="j-viewport">
+        <ol class="j-track">
+          <li class="j-stop"><span class="j-num display">01</span><p class="j-date mono">At home · [dates TBA]</p><h4>Get selected</h4><p>No one enters APOAI alone. Each country's Local Organiser picks its team. <span class="ph">[How the Pakistan selection will work: to be announced]</span></p></li>
+          <li class="j-stop"><span class="j-num display">02</span><p class="j-date mono">Team named · March 2027</p><h4>Make the team</h4><p>Up to four contestants, one team leader and an optional deputy. Teams compete on-site in Moscow, online from one invigilated venue, or both.</p></li>
+          <li class="j-stop"><span class="j-num display">03</span><p class="j-date mono">1 May 2027</p><h4>Arrive and warm up</h4><p>Opening ceremony, a practice round to test the setup, and a welcome evening with teams from across Asia-Pacific.</p></li>
+          <li class="j-stop"><span class="j-num display">04</span><p class="j-date mono">2 May 2027 · 10:00–16:00</p><h4>Contest day</h4><p>Six hours of individual, data-driven machine-learning tasks. Real problems, all in English, no teammates.</p></li>
+          <li class="j-stop"><span class="j-num display">05</span><p class="j-date mono">3 May 2027</p><h4>Medals</h4><p>Solutions review, then the closing ceremony: gold, silver, bronze and honourable mentions.</p></li>
+        </ol>
+      </div>
+      <div class="j-bar" aria-hidden="true"><i></i></div>
+    </div>
+  </div>
+  <p class="world-note mono">Dates and rules are from the official APOAI 2027 page and can change. OSP is not yet a confirmed partner or Local Organiser.</p>
+</section>
+
+<!-- ============ WORLD 02 · CHEMISTRY ============ -->
+<section class="door door-chem" id="enter-chem" data-pi="door-chem" data-src="assets/door-chem.mp4" style="--w:#E9508A" aria-label="Entering the Chemistry Olympiad">
+  <div class="door-stage">
+    <img class="door-still" src="assets/door-chem-end.jpg" alt="" loading="lazy" width="1600" height="900">
+    <img class="door-poster" src="assets/doors.jpg" alt="" loading="lazy" width="1600" height="900">
+    <video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <div class="door-cap"><p class="kicker mono">Olympiad 02</p><p class="door-title display">Chemistry</p></div>
+  </div>
+</section>
+
+<section class="wsec wsec-chem" id="world-chem" data-olympiad="chemistry" style="--w:#E9508A;--w2:#8A2E6B" aria-labelledby="chem-h">
+  <div class="wsec-bg" data-parallax="0.16"><img src="assets/5-chemistry-lab.jpg" alt="" loading="lazy" width="1920" height="1080"></div>
+  <canvas class="wsec-fx" data-fx="hex" aria-hidden="true"></canvas>
+  <div class="wsec-intro reveal" data-pi="chem">
+    <p class="mono world-tag"><span class="dot"></span>Olympiad 02 · Chemistry</p>
+    <h2 id="chem-h" class="display">Build matter <span class="hl">from scratch.</span></h2>
+    <p class="lede">The International Mendeleev Chemistry Olympiad grew out of the old All-Union olympiad and is now a flagship project of Lomonosov Moscow State University and the Andrey Melnichenko Foundation. In 2026 it held its 60th edition.</p>
+    <dl class="facts mono">
+      <div><dt>Latest edition</dt><dd>60th · 15–23 April 2026 · Moscow</dd></div>
+      <div><dt>Next edition</dt><dd data-field="next_edition">[Dates to be announced]</dd></div>
+      <div><dt>Status</dt><dd><span class="pill tbc" data-field="status_note">Being brought to Pakistan</span></dd></div>
+      <div><dt>Eligibility · fee</dt><dd>[To be announced]</dd></div>
+    </dl>
+  </div>
+
+  <div class="stats reveal" data-pi="chem-stats">
+    <div class="stat"><b class="display" data-count="60">0</b><span>editions so far</span></div>
+    <div class="stat"><b class="display" data-count="37">0</b><span>countries in 2026</span></div>
+    <div class="stat"><b class="display" data-count="161">0</b><span>students in 2026</span></div>
+    <div class="stat"><b class="display" data-count="3">0</b><span>rounds: two theory, one lab</span></div>
+    <p class="src mono">Source: mendeleevolympiad.org</p>
+  </div>
+
+  <div class="route" data-pi="chem-route" data-pi-dock="left">
+    <div class="r-sticky">
+      <div class="r-head">
+        <p class="kicker mono">Thirty years on the road</p>
+        <h3 class="display">From Yerevan to <span class="hl">Belo Horizonte.</span></h3>
+      </div>
+      <div class="r-now" aria-live="off"><span class="r-year display">1997</span><span class="r-city">Yerevan, Armenia</span><span class="r-meta mono">8 countries · 48 students</span></div>
+      <p class="r-cap mono">Countries taking part, each year</p>
+      <svg class="r-chart" viewBox="0 0 1000 380" preserveAspectRatio="none" aria-label="Countries taking part in the Mendeleev Olympiad each year from 1997 to 2026, rising from 8 to a peak of 40 in 2025.">
+        <g class="r-grid"></g><path class="r-area"/><path class="r-line"/><g class="r-dots"></g><circle class="r-head-dot" r="9"/>
+      </svg>
+      <div class="r-axis mono"><span>1997</span><span>2006</span><span>2016</span><span>2026</span></div>
+    </div>
+  </div>
+
+  <div class="rounds reveal" data-pi="chem-rounds">
+    <div class="rounds-head">
+      <p class="kicker mono">How the olympiad runs</p>
+      <h3 class="display">Three rounds. <span class="hl">One periodic table.</span></h3>
+    </div>
+    <div class="round-cards">
+      <article class="round"><span class="r-ico" aria-hidden="true">I</span><h4>Theory round one</h4><p>Written problems that reward reasoning over memory: structures, reactions and the numbers behind them.</p></article>
+      <article class="round"><span class="r-ico" aria-hidden="true">II</span><h4>Theory round two</h4><p>A second written paper that goes deeper across the branches of chemistry.</p></article>
+      <article class="round lab-round"><span class="r-ico" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M15 5h10M17 5v11L8 33a3 3 0 0 0 3 4h18a3 3 0 0 0 3-4l-9-17V5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="17" cy="29" r="2" fill="currentColor"/><circle cx="23" cy="25" r="1.5" fill="currentColor"/></svg></span><h4>Experimental round</h4><p>Hands in the lab. Real reagents, real glassware, and results you have to defend.</p></article>
+    </div>
+    <p class="world-note mono">Past papers with solutions are published on the official site for every recent year. OSP will point students to them once preparation starts. OSP is not yet a confirmed partner.</p>
+  </div>
+</section>
+
+<!-- ============ MISSION BOARD ============ -->
+<section class="board" id="board" aria-labelledby="board-h" data-pi="board">
+  <div class="board-inner reveal">
+    <div class="board-head">
+      <p class="kicker mono">Mission board</p>
+      <h2 id="board-h" class="display">Upcoming competitions</h2>
+    </div>
+    <div class="board-table" role="table" aria-label="Upcoming competitions">
+      <div class="row head mono" role="row"><span role="columnheader">Competition</span><span role="columnheader">Subject</span><span role="columnheader">Registration closes</span><span role="columnheader">Status</span></div>
+      <div id="boardRows" role="rowgroup"><div class="row" role="row"><span role="cell" class="comp">Asia-Pacific Olympiad in AI</span><span role="cell" class="mono w-ai">AI</span><span role="cell" class="mono flip" data-flip="TBA">TBA</span><span role="cell"><span class="pill tbc">Details to be confirmed</span></span></div>
+      <div class="row" role="row"><span role="cell" class="comp">Intl. Mendeleev Chemistry Olympiad</span><span role="cell" class="mono w-chem">CHEM</span><span role="cell" class="mono flip" data-flip="TBA">TBA</span><span role="cell"><span class="pill tbc">Details to be confirmed</span></span></div></div>
+    </div>
+    <p class="note mono">OSP is in discussion with these organisers. Neither is a confirmed partner yet.</p>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS: flight path ============ -->
+<section class="how" id="how" aria-labelledby="how-h">
+  <div class="how-head reveal">
+    <p class="kicker mono">How it works</p>
+    <h2 id="how-h" class="display">Four stops from your desk to the world stage.</h2>
+  </div>
+  <div class="path-wrap">
+    <svg class="flight" viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true">
+      <path id="flightPath" d="M40 440 C 260 440, 260 120, 460 140 S 700 420, 860 360 S 1100 80, 1160 70" fill="none" stroke="rgba(14,19,48,.14)" stroke-width="2" stroke-dasharray="6 10"/>
+      <path id="flightDraw" d="M40 440 C 260 440, 260 120, 460 140 S 700 420, 860 360 S 1100 80, 1160 70" fill="none" stroke="#1FA67A" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <ol class="stops">
+      <li class="stop s1 reveal"><span class="num mono">01</span><h3>Choose an olympiad</h3><p>Pick the olympiad that excites you. We show only the competitions you are eligible for.</p></li>
+      <li class="stop s2 reveal"><span class="num mono">02</span><h3>Register and pay</h3><p>A short guided form that saves as you go. A guardian signs off for students under 18.</p></li>
+      <li class="stop s3 reveal"><span class="num mono">03</span><h3>Prepare</h3><p>Syllabus, past papers and preparation resources, all in your student dashboard.</p></li>
+      <li class="stop s4 reveal"><span class="num mono">04</span><h3>Compete, and get results</h3><p>Sit the olympiad, track your status, and see your results and certificate.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ WHY: the hold interaction ============ -->
+<section class="why" id="why" aria-labelledby="why-h">
+  <div class="why-grid">
+    <div class="why-art reveal">
+      <img src="assets/3-hero-olympiad-arena.jpg" alt="Two Pakistani students in green blazers walk into a glass-domed international olympiad arena, led by Pi." loading="lazy" width="1920" height="1080">
+    </div>
+    <div class="why-copy reveal">
+      <p class="kicker mono">Why take part</p>
+      <h2 id="why-h" class="display">The green blazer travels far.</h2>
+      <p class="lede">An olympiad is more than an exam. It is a room full of the sharpest young minds on the planet, and a seat at that table for Pakistan.</p>
+      <div class="hold" id="hold">
+        <button class="hold-btn" id="holdBtn" aria-describedby="hold-hint">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="hold-track"/><circle cx="60" cy="60" r="52" class="hold-fill"/></svg>
+          <span>Hold to<br>put on the blazer</span>
+        </button>
+        <p id="hold-hint" class="mono hint">Press and hold to see what you gain.</p>
+      </div>
+      <ul class="gains" id="gains">
+        <li><b>International exposure.</b> Compete alongside students from across Asia and the world.</li>
+        <li><b>Certificates and medals.</b> Recognition that strengthens university applications.</li>
+        <li><b>Selection pathways.</b> Strong performers can move toward national team selection.</li>
+        <li><b>A community.</b> Find peers as curious and ambitious as you are.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about" aria-labelledby="about-h">
+  <div class="about-inner">
+    <div class="about-copy reveal">
+      <p class="kicker mono">Who we are</p>
+      <h2 id="about-h" class="display">The launchpad for Pakistan's brightest minds.</h2>
+      <p>The Olympiad Society of Pakistan exists to connect Pakistani students with national and international academic olympiads, to make those opportunities accessible to every curious student, and to build a community that takes on the world's hardest problems for the joy of it.</p>
+    </div>
+    <ul class="stats reveal" aria-label="OSP in numbers, to be confirmed">
+      <li><span class="stat display" data-count="0">[X]</span><span class="mono">students registered</span></li>
+      <li><span class="stat display">[Y]</span><span class="mono">partner schools</span></li>
+      <li><span class="stat display">2</span><span class="mono">olympiads open</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq" id="faq" aria-labelledby="faq-h">
+  <div class="faq-inner">
+    <div class="faq-head reveal">
+      <p class="kicker mono">Questions</p>
+      <h2 id="faq-h" class="display">Asked by students and parents.</h2>
+    </div>
+    <div class="faq-list reveal">
+      <details><summary>Who can take part?</summary><p>School and college students in Pakistan, and university students where an olympiad allows it. Each olympiad sets its own age and grade categories, which we publish on its page as soon as they are confirmed.</p></details>
+      <details><summary>How much does it cost?</summary><p>Fees depend on the olympiad and are set with each organiser. They will be shown clearly before you register. [Fee information to be announced]</p></details>
+      <details><summary>Is it online or in person?</summary><p>It depends on the olympiad and the round. Each competition page states the format before registration opens.</p></details>
+      <details><summary>How is my child's information protected?</summary><p>We collect only what registration needs, store documents privately, limit access by role, and ask a guardian to consent for every student under 18.</p></details>
+      <details><summary>Will I get a certificate?</summary><p>Participants receive certificates in line with each olympiad's rules, with medals and honours for top performers.</p></details>
+      <details><summary>Are APOAI and Mendeleev official partners of OSP?</summary><p>Not yet. We are working to bring both olympiads to Pakistani students, and we will announce any partnership only once it is formally agreed.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CALL ============ -->
+<section class="final" id="register" aria-labelledby="final-h">
+  <div class="final-inner reveal">
+    <p class="kicker mono">Registration</p>
+    <h2 id="final-h" class="display">Your olympiad starts here.</h2>
+    <p class="lede">Pick your olympiad, tell us about yourself, and our team will contact you with the selection details for Pakistan.</p>
+    <div class="final-cta">
+      <a class="btn btn-spark btn-big" href="register.html">Start your registration</a>
+      <p class="mono final-note">Four short steps · takes about 3 minutes · a parent or guardian confirms at the end</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <div><b class="display">OSP</b><p>Olympiad Society of Pakistan</p></div>
+    <ul class="mono"><li><a href="#worlds">Olympiads</a></li><li><a href="#about">About</a></li><li><a href="#faq">FAQ</a></li><li><a href="#register">Contact</a></li><li><a href="#">Privacy policy</a></li><li><a href="#">Terms</a></li></ul>
+    <p class="mono small">Illustrations are AI-generated concept art. Statistics, fees and dates in [brackets] are placeholders until confirmed. © 2026 Olympiad Society of Pakistan.</p>
+  </div>
+</footer>
+
+<script src="assets/vendor/supabase.js"></script>
+<script src="config.js"></script>
+<script src="osp-data.js"></script>
+<script src="pi.js"></script>
+<script src="main.js"></script>
+<script src="worlds.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
