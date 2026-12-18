@@ -77,7 +77,7 @@ form.addEventListener('submit', async e => {
     $('#doneName').textContent = row.student_name.split(' ')[0];
     $('#doneText').textContent = res.demo
       ? 'This is the preview, so nothing was saved. Once the database is connected, this is where registration is confirmed.'
-      : 'You are registered. Our team will email ' + row.email + ' with the selection details for Pakistan.';
+      : 'You are on our list. We will email ' + row.email + ' with the selection details, dates and any fees before anything is confirmed.';
     done.focus(); say('Shabash! You are on the list.', 4000); cheer();
   } catch (err) {
     console.error(err);
