@@ -11,10 +11,12 @@ const body = document.body;
 const say = (t, ms) => window.Pi && Pi.say(t, ms);
 const cheer = () => window.Pi && Pi.cheer();
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const SHEETS = ['how', 'why', 'dates', 'about', 'faq'];
+const SHEETS = ['how', 'why', 'dates', 'about', 'faq', 'parents', 'schools'];
 const BUILT = { ai: '#world-ai', chemistry: '#world-chem' };
 const IMG = { ai: 'assets/4-ai-lab.jpg', chemistry: 'assets/5-chemistry-lab.jpg' };
-const VID = { ai: 'assets/door-ai.mp4', chemistry: 'assets/door-chem.mp4' };
+// phones and data-saver get lighter videos
+const LITE = matchMedia('(max-width: 900px)').matches || !!(navigator.connection && navigator.connection.saveData);
+const VID = LITE ? { ai: 'assets/door-ai-m.mp4', chemistry: 'assets/door-chem-m.mp4' } : { ai: 'assets/door-ai.mp4', chemistry: 'assets/door-chem.mp4' };
 const screenEvent = () => document.dispatchEvent(new CustomEvent('osp:screen'));
 
 /* ---------- split headline text into words and letters (seeded, identical every load) ---------- */
@@ -92,6 +94,7 @@ function swap(el, key) {
   cur = el; curKey = key;
   body.classList.toggle('in-intro', key === 'intro');
   body.classList.toggle('in-oview', key.startsWith('o-'));
+  const cta = $('.nav-cta'); if (cta) cta.href = key.startsWith('o-') ? 'register.html?o=' + encodeURIComponent(key.slice(2)) : 'register.html';
   body.dataset.screen = key;
   setDock();
   el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true });
@@ -105,7 +108,7 @@ function setDock() {
 /* =============== intro film: plays by itself, captions follow the film =============== */
 const intro = $('#intro'), stage = $('#stage'), video = $('#heroVideo'), bar = $('#introBar');
 const bands = $$('.band', intro).map(el => ({ el, a: +el.dataset.a, b: +el.dataset.b, op: -1, k: -1 }));
-const INTRO_MS = 12000;
+const INTRO_MS = 6000, INTRO_RATE = 2; // the 12 s film plays at double speed: about 6 seconds
 let introRaf = null, introT0 = 0, introDone = false, introStarted = false;
 function captions(p) {
   bands.forEach((bd, i) => {
@@ -130,16 +133,17 @@ function startIntro() {
   bands.forEach(b => { b.op = -1; b.k = -1; });
   captions(0);
   if (!video.src) {
-    video.src = 'assets/hero-scrub.mp4';
+    video.src = LITE ? 'assets/hero-scrub-m.mp4' : 'assets/hero-scrub.mp4';
     video.addEventListener('playing', () => stage.classList.add('video-ready'));
     video.addEventListener('error', () => stage.classList.add('video-failed'));
   }
   try { video.currentTime = 0; } catch (e) {}
   introT0 = performance.now();
-  const pr = video.play(); if (pr) pr.then(() => { introT0 = performance.now() - video.currentTime * 1000; }).catch(() => {});
+  video.playbackRate = INTRO_RATE; video.defaultPlaybackRate = INTRO_RATE;
+  const pr = video.play(); if (pr) pr.then(() => { introT0 = performance.now() - video.currentTime * 1000 / INTRO_RATE; }).catch(() => {});
   introStarted = true;
   if (!introRaf) introRaf = requestAnimationFrame(introTick);
-  try { sessionStorage.setItem('osp-intro', '1'); } catch (e) {}
+  try { localStorage.setItem('osp-intro', '1'); sessionStorage.setItem('osp-intro', '1'); } catch (e) {}
 }
 function stopIntro() { if (introRaf) cancelAnimationFrame(introRaf); introRaf = null; video.pause(); }
 function finishIntro(delay = 0) {
@@ -226,11 +230,13 @@ function initView(el) {
 function step(el, d) {
   const vis = el._tabs.filter(t => !t.hidden), i = vis.findIndex(t => t.getAttribute('aria-selected') === 'true'), n = vis[i + d];
   if (n) setTab(el, n.dataset.tab, true);
-  else if (d > 0) location.href = $('.ov-reg', el).getAttribute('href');
+  else if (d > 0) location.href = 'register.html?o=' + encodeURIComponent(el.dataset.slug || el.dataset.olympiad);
 }
 function setTab(el, tab, user) {
   initView(el);
   const vis = el._tabs.filter(t => !t.hidden);
+  const ALIAS = { numbers: 'overview', journey: 'how', history: 'how', rounds: 'how', steps: 'how' };
+  tab = ALIAS[tab] || tab;
   let t = vis.find(x => x.dataset.tab === tab) || vis[0];
   const panes = $$('.ov-pane', el);
   const oldI = vis.findIndex(x => x.getAttribute('aria-selected') === 'true'), newI = vis.indexOf(t);
@@ -279,8 +285,7 @@ function fillGeneric(o) {
   g('stats').classList.add('lit');
   const steps = Array.isArray(o.steps) ? o.steps : [];
   g('steps').innerHTML = steps.map((s, i) => `<article class="round"><span class="r-ico" aria-hidden="true">${i + 1}</span><p class="mono j-date">${esc(s.date)}</p><h4>${esc(s.title)}</h4><p>${esc(s.body)}</p></article>`).join('');
-  $$('.ov-tab', el).forEach(t => { t.hidden = (t.dataset.tab === 'numbers' && !stats.length) || (t.dataset.tab === 'steps' && !steps.length); });
-  $('.ov-reg', el).href = `register.html?o=${encodeURIComponent(o.slug)}`;
+  $$('.ov-tab', el).forEach(t => { t.hidden = t.dataset.tab === 'how' && !steps.length; });
 }
 
 async function showOlympiad(slug, tab) {
@@ -403,7 +408,7 @@ if (holdBtn) {
 document.addEventListener('visibilitychange', () => body.classList.toggle('paused', document.hidden));
 
 /* =============== start =============== */
-let seenIntro = false; try { seenIntro = sessionStorage.getItem('osp-intro') === '1'; } catch (e) {}
+let seenIntro = false; try { seenIntro = localStorage.getItem('osp-intro') === '1' || sessionStorage.getItem('osp-intro') === '1'; } catch (e) {}
 if (!location.hash && !seenIntro && !RM.matches) location.replace('#/intro');
 route();
 })();

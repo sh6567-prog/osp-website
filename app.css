@@ -387,3 +387,81 @@ body.in-intro .dock{transform:translate(-50%,160%);opacity:0}
   .app .oview .ov-panes{padding-bottom:120px}
   .app .home{padding-bottom:110px}
 }
+
+/* ================= design pass: calm, readable, one clear action ================= */
+
+/* -- 2. one Register button, always top right -- */
+body.in-oview .nav-cta{opacity:1;pointer-events:auto}
+.btn-spark{box-shadow:0 8px 22px -10px rgba(255,181,71,.55)}
+.ov-pager .ov-next.to-reg{background:transparent;border-color:var(--w);color:var(--text-light)}
+.ov-bar{padding-right:var(--pad)}
+
+/* -- 1. home strip: the basics at a glance -- */
+.home-strip{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:clamp(14px,2vw,28px);align-items:center;margin-top:clamp(14px,2.4vh,26px);padding:clamp(14px,2vh,20px) clamp(16px,2vw,24px);border-radius:20px;background:rgba(10,15,44,.78);border:1px solid rgba(244,239,228,.1);backdrop-filter:blur(8px)}
+.hs-item p{margin:0;color:#D3D6E8;font-size:.95rem;line-height:1.5}
+.hs-item b{color:var(--text-light)}
+.hs-k{margin:0 0 4px!important;font:600 .78rem var(--body)!important;color:var(--spark)!important;letter-spacing:.02em}
+.hs-links{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;max-width:330px}
+.hs-links .chip-btn{padding:8px 14px;font-size:.84rem}
+.ph{color:#F3C77A}
+.sheet.light .ph{color:#9A6410}
+
+/* -- 3. olympiad pages: text beside a picture, numbers under the facts -- */
+.ov-split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,3.4vw,56px);align-items:start}
+.ov-art{margin:0;position:sticky;top:12px;border-radius:24px;overflow:hidden;border:1px solid rgba(244,239,228,.1);aspect-ratio:4/5;max-height:calc(100vh - 220px)}
+.ov-art img{width:100%;height:100%;object-fit:cover;display:block}
+.app .ov-text .stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(16px,2.6vh,28px)}
+.app .ov-text .stat{padding:16px 14px 14px;border-radius:16px}
+.app .ov-text .stat b{font-size:clamp(1.8rem,2.6vw,2.6rem)}
+.app .ov-text .stat span{font-size:.84rem;margin-top:6px}
+.app .ov-text .stat-clock svg{width:38px;height:38px;right:10px;top:10px}
+.ov-pane[data-pane="how"] .route{margin-top:clamp(36px,6vh,64px)}
+.app .ov-panes{max-width:1240px;margin:0 auto}
+
+/* -- 4. calmer look: plain dark backgrounds behind text, fewer glows -- */
+.app .oview .wsec-bg img{opacity:.1;filter:blur(2px) saturate(.6);animation:none}
+.app .oview .wsec-fx{display:none}
+.app .home-bg img{filter:brightness(.55) saturate(.8)}
+.app .stat{background:rgba(22,28,69,.7)}
+.app .stat::before{display:none}
+.app .stat b,.app .r-year{text-shadow:none}
+.ov-ink{box-shadow:none}
+.j-stop.now{box-shadow:none}
+.ocard:hover,.ocard:focus-visible{box-shadow:0 24px 50px -30px rgba(0,0,0,.7),0 0 0 2px var(--c)}
+.app .oview .display{text-shadow:none}
+
+/* -- 5. bigger, friendlier text with fewer capitals -- */
+.app .oview .lede,.sheet .lede{font-size:clamp(1.02rem,1.2vw,1.14rem);line-height:1.6}
+.app .oview h2{font-size:clamp(2rem,min(4.2vw,7.4vh),3.8rem)}
+.app .j-stop p,.app .round p,.info-card p,.sheet .stop p,.hs-item p{font-size:1rem;line-height:1.55}
+.app .wsec .facts dt{text-transform:none;letter-spacing:0;font:500 .84rem var(--body);color:#AEB3CF}
+.app .wsec .facts dd{font-size:1rem}
+.ov-tab,.ov-back,.ov-pager button,.ov-pager a,.r-replay,.j-play{text-transform:none;letter-spacing:0;font-family:var(--body);font-size:.92rem;font-weight:600}
+.app .world-tag,.app .j-date{text-transform:none;letter-spacing:.01em;font-family:var(--body);font-size:.86rem}
+.app .r-cap,.app .r-meta{text-transform:none;letter-spacing:0;font-family:var(--body);font-size:.86rem}
+
+/* -- 7 and 8. parents, schools, contact and who runs OSP -- */
+.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:clamp(16px,2.6vh,26px)}
+.info-card{padding:18px 20px;border-radius:18px;background:rgba(244,239,228,.05);border:1px solid rgba(244,239,228,.1)}
+.info-card h3{margin:0 0 6px;font:700 1.1rem/1.2 var(--display);color:var(--text-light)}
+.info-card p{margin:0;color:#C9CDE2}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px 28px;margin-top:clamp(16px,2.6vh,26px);padding-top:16px;border-top:1px solid rgba(244,239,228,.12)}
+.trust p{margin:0;font-size:.95rem;line-height:1.55;color:#C9CDE2}
+.sheet.light .trust{border-top-color:rgba(14,19,48,.14)}
+.sheet.light .trust p{color:var(--muted-dark)}
+.sheet.light .hs-k{color:var(--green)!important}
+
+@media (min-width:901px) and (max-width:1180px){
+  .app .ov-text .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .home-strip{grid-template-columns:minmax(0,1fr);gap:14px}
+  .hs-links{justify-content:flex-start;max-width:none}
+  .ov-split{grid-template-columns:minmax(0,1fr);gap:18px}
+  .ov-art{position:static;order:-1;aspect-ratio:16/8;max-height:none;border-radius:18px}
+  .app .ov-text .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .info-grid{grid-template-columns:minmax(0,1fr)}
+  .ov-tab{font-size:.88rem;padding:9px 12px}
+}
+@media (min-width:901px){.app .ov-pager{position:static;max-width:1240px;margin:0 auto;padding:clamp(18px,3vh,32px) var(--pad) 36px;pointer-events:auto}.app .oview .ov-panes{padding-bottom:0}}
+.app .home h1,.app .home .display{text-shadow:none}
