@@ -139,3 +139,7 @@ label.inline select{width:auto;min-width:180px}
 [hidden]{display:none!important}
 .opage .facts dd{color:var(--text-light)}
 .o-steps-list .j-stop{padding-top:84px}.o-steps-list .j-num{top:14px;font-size:4.4rem}
+
+/* readability pass */
+.step .hint{max-width:60ch}
+.subpage .env-glow,.subpage .env-grain{position:fixed}

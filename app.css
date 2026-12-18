@@ -362,3 +362,28 @@ body.in-intro .dock{transform:translate(-50%,160%);opacity:0}
 .sheet .stops::before,.sheet .stops::after{z-index:0}
 .sheet .stops .stop{z-index:1}
 @media (max-width:900px){.sheet .why-grid,.sheet .about-inner{grid-template-columns:minmax(0,1fr)}.app .pi-guide{width:58px;height:58px}.app .pi-guide .pi-bubble{bottom:64px;max-width:200px;font-size:.8rem}}
+
+/* ================= readability pass: calmer backgrounds, everything legible ================= */
+/* olympiad screens: darker veil behind the text and quieter moving effects */
+.app .oview .wsec-bg::after{background:linear-gradient(90deg,rgba(10,15,44,.97) 0%,rgba(10,15,44,.9) 50%,rgba(10,15,44,.7) 100%),linear-gradient(180deg,#0A0F2C 0%,transparent 18%,transparent 70%,#0A0F2C 100%)}
+.app .oview .wsec-bg img{filter:saturate(.8) brightness(.85)}
+.app .oview .wsec-fx{opacity:.35}
+/* the 30-year chart: the year and city stay readable */
+.app .r-now{padding:10px 16px;border-radius:16px;background:rgba(10,15,44,.72);backdrop-filter:blur(6px)}
+.app .r-city{color:color-mix(in srgb,var(--w) 70%,#fff)}
+.app .r-chart{background:rgba(10,15,44,.5);border-radius:14px}
+/* journey: every stop readable, the current one highlighted */
+.app .j-stop{opacity:.85;transform:none;background:linear-gradient(165deg,rgba(22,28,69,.96),rgba(10,15,44,.98))}
+.app .j-stop.on{opacity:1}
+/* small print: sentence case, a little larger, easy to read */
+.app .world-note,.app .stats .src{text-transform:none;letter-spacing:.01em;font-family:var(--body);font-size:.8rem;line-height:1.55;color:#AEB3CF}
+/* home cards: the small "Olympiad 02" line stays legible on the picture */
+.ocard .o-n{color:color-mix(in srgb,var(--c) 55%,#fff);text-shadow:0 1px 8px rgba(8,11,34,.9)}
+.ocard-img::after{background:linear-gradient(180deg,rgba(8,11,34,.15) 10%,rgba(8,11,34,.94) 70%),radial-gradient(80% 60% at 50% 100%,color-mix(in srgb,var(--c) 22%,transparent),transparent)}
+/* why take part: the four benefits can be read straight away, holding the button only celebrates */
+.gains li{opacity:1;transform:none;color:#C9CDE2}
+/* phones: content never hides under the bottom menu */
+@media (max-width:900px){
+  .app .oview .ov-panes{padding-bottom:120px}
+  .app .home{padding-bottom:110px}
+}

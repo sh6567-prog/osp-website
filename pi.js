@@ -52,11 +52,14 @@ function setVoice(on) {
 voiceBtn.addEventListener('click', e => { e.stopPropagation(); setVoice(!voiceOn); });
 pi.classList.toggle('voice-on', voiceOn); voiceBtn.setAttribute('aria-pressed', String(voiceOn));
 document.addEventListener('visibilitychange', () => { if (document.hidden && clip) clip.pause(); });
+// Pi lives in the intro only: leaving it silences Pi at once
+document.addEventListener('osp:screen', () => { if (!piHere()) { if (clip) clip.pause(); clearTimeout(sayTimer); pi.classList.remove('talk', 'speaking'); lastLine = ''; } });
 
 /* ---------- speech bubble: typed out letter by letter ---------- */
 let sayTimer = null, typeTimer = null, lastLine = '';
+const piHere = () => document.body.classList.contains('in-intro');
 function say(text, ms = 4200) {
-  if (!text || text === lastLine) return;
+  if (!text || text === lastLine || !piHere()) return;
   lastLine = text; pi.classList.add('talk');
   clearTimeout(sayTimer); clearInterval(typeTimer);
   bubble.setAttribute('aria-label', text);
@@ -133,7 +136,7 @@ function pickTarget() {
 
 /* ---------- guided tour: on each screen Pi walks you through it, line by line, flying to what it talks about ---------- */
 const TOUR = {
-  top: [{ t: 'Hi! I am Pi, your guide.', m: 'happy' }],
+  top: [{ t: 'Welcome! I am Pi, your guide to the world of olympiads.', m: 'happy' }],
   orbit: [
     { at: '.home-copy h1', t: 'Welcome! I am Pi, your guide to the world of olympiads.', m: 'happy' },
     { at: '#ocards', pos: 'ar', t: 'Two olympiads are open. Tap one to see how it works.', m: 'wow' },
@@ -249,6 +252,53 @@ function besideTarget(el, s, pos) {
 let px = null, py = null, tx = 0, ty = 0, raf = null, current = null, flight = null, side = 1, prevX = 0, prevY = 0;
 const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
+/* ---------- keep Pi and its speech bubble off the text ---------- */
+let rectCache = null, rectAt = 0;
+const TEXT_SEL = 'h1,h2,h3,h4,p,dt,dd,li,label,input,select,textarea,.btn,button:not(.pi-guide *),a,.stat,.round,.j-stop,.ocard,.r-chart,.r-now,table,summary';
+function textRects() {
+  const now = performance.now();
+  if (rectCache && now - rectAt < 250) return rectCache;
+  const root = document.querySelector('.sheet-wrap:not([hidden]):not(.closing) .sheet') || document.querySelector('.screen:not([hidden]):not(.leave)') || document.querySelector('main') || document.body;
+  const out = [];
+  const roots = [root, document.querySelector('.ov-bar'), document.querySelector('.dock'), document.querySelector('.nav')].filter(Boolean);
+  for (const rt of roots) for (const el of rt.querySelectorAll(TEXT_SEL)) {
+    if (el.closest('.pi-guide')) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width < 4 || r.height < 4 || r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth) continue;
+    if (getComputedStyle(el).visibility === 'hidden') continue;
+    out.push(r);
+  }
+  rectCache = out; rectAt = now; return out;
+}
+function piBoxes(x, y, s) {
+  const boxes = [{ l: x - 6, t: y - 6, r: x + s + 6, b: y + s + 6 }];
+  const talking = true;
+  if (talking) {
+    if (NARROW.matches) boxes.push({ l: x + s - 214, t: y - 100, r: x + s, b: y });
+    else if (x + s + 270 > innerWidth) boxes.push({ l: x - 270, t: y + 4, r: x - 6, b: y + 96 });
+    else boxes.push({ l: x + s + 6, t: y + 4, r: x + s + 270, b: y + 96 });
+  }
+  return boxes;
+}
+function overlap(x, y, s, rects) {
+  let a = 0;
+  for (const b of piBoxes(x, y, s)) for (const r of rects) {
+    const w = Math.min(b.r, r.right) - Math.max(b.l, r.left), h = Math.min(b.b, r.bottom) - Math.max(b.t, r.top);
+    if (w > 0 && h > 0) a += w * h;
+  }
+  return a;
+}
+function avoidText(x, y, s) {
+  const rects = textRects();
+  if (!overlap(x, y, s, rects)) return [x, y];
+  const top = 74, bot = innerHeight - s - (NARROW.matches ? 80 : 16), step = 28;
+  let best = [x, y], bestScore = Infinity;
+  for (let cy = top; cy <= bot; cy += step) for (let cx = 10; cx <= innerWidth - s - 10; cx += step) {
+    const o = overlap(cx, cy, s, rects), score = o * 50 + Math.hypot(cx - x, cy - y);
+    if (score < bestScore) { bestScore = score; best = [cx, cy]; }
+  }
+  return best;
+}
 function computeTarget() {
   const s = SIZE(), h = home();
   const hit = pickTarget(), dock = !(NARROW.matches || RM.matches);
@@ -279,6 +329,7 @@ function computeTarget() {
     y = Math.min(Math.max(84, y), innerHeight - s - 24);
     tx = x; ty = y;
   } else { tx = h[0]; ty = h[1]; }
+  if (APP) [tx, ty] = avoidText(tx, ty, s);
   const key = hit ? hit.a.key : 'top';
   if (key !== current) {
     const first = current === null;

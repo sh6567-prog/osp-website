@@ -512,3 +512,7 @@ body{font-feature-settings:"ss01","cv11"}
 /* skip the scroll-through intro */
 .skip-intro{position:absolute;left:clamp(16px,3vw,40px);bottom:26px;z-index:5;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid rgba(244,239,228,.28);background:rgba(10,15,44,.45);backdrop-filter:blur(8px);color:var(--text-light);font-size:.72rem;text-decoration:none;transition:background .25s,border-color .25s}
 .skip-intro:hover,.skip-intro:focus-visible{background:rgba(255,183,77,.18);border-color:var(--spark)}
+
+/* Pi lives in the intro only */
+body:not(.in-intro) .pi-guide{display:none!important}
+body:not(.in-intro) .pi-trail{display:none!important}
