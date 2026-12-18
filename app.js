@@ -195,7 +195,7 @@ function playDoor(o, rect) {
         v.play().then(() => fly.classList.add('playing')).catch(() => { fly.classList.add('zoom'); timer = setTimeout(finish, 1800); });
         timer = setTimeout(finish, fast ? 4200 : 6500);
       } else { fly.classList.add('zoom'); timer = setTimeout(finish, 1900); }
-      say(o.slug === 'ai' ? 'Through the blue door. Hold on!' : o.slug === 'chemistry' ? 'Pink door next. Chemistry!' : 'Here we go!', 2600);
+      say('Here we go!', 2600);
     }, 720);
   });
 }

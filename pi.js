@@ -89,14 +89,12 @@ addEventListener('pointermove', e => {
   if (!eyeRaf) eyeRaf = requestAnimationFrame(() => { eyeRaf = null; const t = `translate(${ex.toFixed(1)}px,${ey.toFixed(1)}px)`; pupil.style.transform = t; glint.style.transform = t; });
 }, { passive: true });
 (function blinkLoop() { setTimeout(() => { if (!document.hidden && !RM.matches) { pi.classList.add('blink'); setTimeout(() => pi.classList.remove('blink'), 140); } blinkLoop(); }, 3200 + Math.random() * 3000); })();
-body.addEventListener('click', () => { cheer(); say(['Hi! I am Pi, your guide.', 'Curious? Good. That is the whole idea.', 'Two olympiads are open. Tap one to see how it works.', 'Tap the speaker and I will talk out loud.'][Math.floor(Math.random() * 4)]); });
+body.addEventListener('click', () => { cheer(); say(['Hi! I am Pi, your guide.', 'Two olympiads are open. Tap one to see how it works.'][Math.floor(Math.random() * 2)]); });
 
 /* ---------- what Pi says at each stop ---------- */
 const LINES = {
   top: ['Hi! I am Pi, your guide.', 'happy'],
   orbit: ['Two olympiads are open. Tap one to see how it works.', 'wow'],
-  'door-ai': ['Through the blue door. Hold on!', 'wow'],
-  'door-chem': ['Pink door next. Chemistry!', 'wow'],
   ai: ['The AI Olympiad. Here is exactly how it works.', 'happy'],
   'ai-stats': ['The first Asia-Pacific AI Olympiad had 128 contestants. Pakistan wants in.', 'wow'],
   chem: ['The Chemistry Olympiad. Here is exactly how it works.', 'wow'],
