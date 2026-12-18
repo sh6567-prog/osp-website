@@ -85,42 +85,44 @@ addEventListener('pointermove', e => {
   if (!eyeRaf) eyeRaf = requestAnimationFrame(() => { eyeRaf = null; const t = `translate(${ex.toFixed(1)}px,${ey.toFixed(1)}px)`; pupil.style.transform = t; glint.style.transform = t; });
 }, { passive: true });
 (function blinkLoop() { setTimeout(() => { if (!document.hidden && !RM.matches) { pi.classList.add('blink'); setTimeout(() => pi.classList.remove('blink'), 140); } blinkLoop(); }, 3200 + Math.random() * 3000); })();
-body.addEventListener('click', () => { cheer(); say(['Hi! I am Pi, your guide.', 'Curious? Good. That is the whole idea.', 'Keep scrolling, there is more to find.', 'Tap the speaker and I will talk out loud.'][Math.floor(Math.random() * 4)]); });
+body.addEventListener('click', () => { cheer(); say(['Hi! I am Pi, your guide.', 'Curious? Good. That is the whole idea.', 'Two olympiads are open. Tap one to see how it works.', 'Tap the speaker and I will talk out loud.'][Math.floor(Math.random() * 4)]); });
 
 /* ---------- what Pi says at each stop ---------- */
 const LINES = {
-  top: ['This way. Scroll to begin the journey.', 'wow'],
+  top: ['Hi! I am Pi, your guide.', 'happy'],
   orbit: ['Two olympiads are open. Tap one to see how it works.', 'wow'],
   'door-ai': ['Through the blue door. Hold on!', 'wow'],
   'door-chem': ['Pink door next. Chemistry!', 'wow'],
   ai: ['The AI Olympiad. Here is exactly how it works.', 'happy'],
   'ai-stats': ['The first Asia-Pacific AI Olympiad had 128 contestants. Pakistan wants in.', 'wow'],
-  'ai-journey': ['Keep scrolling. I will walk you to contest day.', 'think'],
   chem: ['The Chemistry Olympiad. Here is exactly how it works.', 'wow'],
   'chem-stats': ['Sixty editions. That is a lot of chemistry.', 'wow'],
-  'chem-route': ['Scroll and watch thirty years of the Mendeleev unfold.', 'think'],
   'chem-rounds': ['Two theory rounds, then the real lab. My favourite part.', 'happy'],
   board: ['Dates land here the moment they are confirmed.', null],
   how: ['Four stops. I will be with you at every one.', 'happy'],
   why: ['Go on. Press and hold the green button.', 'think'],
   about: ['We are building something big for Pakistan.', 'happy'],
   faq: ['Ask away. Parents ask the best questions.', null],
-  register: ['Your olympiad starts here. Shabash!', 'happy']
+  register: ['Your olympiad starts here. Shabash!', 'happy'],
+  gen: ['Here is how this olympiad works.', 'happy']
 };
-const anchors = [...document.querySelectorAll('[data-pi]')].map(el => ({ el, key: el.dataset.pi }));
-[['how', 'how'], ['why', 'why'], ['about', 'about'], ['faq', 'faq'], ['register', 'register']].forEach(([id, key]) => { const el = document.getElementById(id); if (el) anchors.push({ el, key }); });
+const APP = document.body.classList.contains('app');
+const staticAnchors = [];
+[['how', 'how'], ['why', 'why'], ['about', 'about'], ['faq', 'faq'], ['register', 'register']].forEach(([id, key]) => { const el = document.getElementById(id); if (el) staticAnchors.push({ el, key }); });
+const anchors = () => [...document.querySelectorAll('[data-pi]')].filter(el => el.dataset.pi).map(el => ({ el, key: el.dataset.pi })).concat(staticAnchors);
 const SIZE = () => pi.offsetWidth || 86;
 
-function home() { const s = SIZE(); return [innerWidth - s - Math.max(16, innerWidth * 0.03), innerHeight - s - Math.max(18, innerHeight * 0.04)]; }
+function home() { const s = SIZE(); return [innerWidth - s - Math.max(16, innerWidth * 0.03), innerHeight - s - Math.max(18, innerHeight * 0.04) - (APP ? (NARROW.matches ? 76 : 64) : 0)]; }
 function pickTarget() {
   let best = null, bestScore = -1;
   const mid = innerHeight * 0.5;
-  for (const a of anchors) {
+  for (const a of anchors()) {
     const r = a.el.getBoundingClientRect();
     if (r.bottom < innerHeight * 0.15 || r.top > innerHeight * 0.85) continue;
     const vis = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
     const tall = r.height > innerHeight * 1.5; // pinned scenes: Pi rides along the whole way
-    const score = (tall ? 1.05 : vis / Math.max(1, Math.min(r.height, innerHeight))) - (tall ? 0 : Math.abs((r.top + r.bottom) / 2 - mid) / innerHeight * 0.3);
+    if (r.width === 0 || getComputedStyle(a.el).visibility === 'hidden' || a.el.closest('.leave,.closing')) continue;
+    const score = (tall ? 1.05 : vis / Math.max(1, Math.min(r.height, innerHeight))) - (tall ? 0 : Math.abs((r.top + r.bottom) / 2 - mid) / innerHeight * 0.3) + (+a.el.dataset.piZ || 0) * 2;
     if (score > bestScore) { bestScore = score; best = { a, r, tall }; }
   }
   return best;
@@ -136,7 +138,18 @@ function computeTarget() {
   if (dock && hit && hit.a.key !== 'top') {
     const r = hit.r;
     let x, y;
-    if (hit.tall && hit.a.el.dataset.piDock === 'left') { x = Math.max(24, innerWidth * 0.05); y = Math.max(250, innerHeight * 0.33); }
+    const spot = hit.a.el.dataset.piSpot, M = Math.max(24, innerWidth * 0.035);
+    if (spot === 'beside') {
+      x = r.right + 22; y = Math.max(r.top + r.height * 0.5, 90);
+      if (x + s > innerWidth - 12) { x = r.left - s - 22; }
+      if (x < 12) { x = innerWidth - s - M; y = innerHeight - s - 90; }
+    }
+    else if (spot === 'tr') { x = innerWidth - s - M; y = 150; }
+    else if (spot === 'tl') { x = M; y = 150; }
+    else if (spot === 'tc') { x = innerWidth * 0.52; y = 160; }
+    else if (spot === 'br') { x = innerWidth - s - M; y = innerHeight - s - 96; }
+    else if (spot === 'bl') { x = M; y = innerHeight - s - 96; }
+    else if (hit.tall && hit.a.el.dataset.piDock === 'left') { x = Math.max(24, innerWidth * 0.05); y = Math.max(250, innerHeight * 0.33); }
     else if (hit.tall) { x = innerWidth - s - Math.max(28, innerWidth * 0.04); y = Math.max(96, innerHeight * 0.16); }
     else {
       x = r.right + 24; y = Math.max(r.top + 40, 90);
@@ -227,7 +240,8 @@ function emit() {
   ctx.globalCompositeOperation = 'source-over';
 }
 
-addEventListener('scroll', update, { passive: true });
+addEventListener('scroll', update, { passive: true, capture: true });
+document.addEventListener('osp:screen', update);
 addEventListener('resize', () => { sizeTrail(); update(); });
 NARROW.addEventListener('change', update);
 pi.style.left = '0'; pi.style.top = '0'; pi.style.right = 'auto'; pi.style.bottom = 'auto';

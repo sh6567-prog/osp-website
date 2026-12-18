@@ -19,7 +19,7 @@ const BUILT_IN = [
 /* Built-in pages for the first two olympiads; any other olympiad gets the shared page template. */
 const HOME_SECTION = { ai: '#world-ai', chemistry: '#world-chem' };
 const onHome = () => !!document.getElementById('world-ai');
-const pageFor = o => HOME_SECTION[o.slug] ? (onHome() ? '' : 'index.html') + HOME_SECTION[o.slug] : 'olympiad.html?o=' + encodeURIComponent(o.slug);
+const pageFor = o => (onHome() ? '' : 'index.html') + '#/o/' + encodeURIComponent(o.slug);
 
 let cache = null;
 function list() {

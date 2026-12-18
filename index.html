@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Olympiad Society of Pakistan · Curiosity Changes Everything</title>
-<meta name="claude:search" content="A cinematic scroll-driven website for the Olympiad Society of Pakistan. Visitors scroll down from space into an olympiad arena, follow a one-eyed geometric guide to the AI and Chemistry olympiad worlds, and leave their details to hear when registration opens. Illustrated, deep navy and green, like an interactive student competition launch site.">
+<meta name="claude:search" content="An app-like cinematic website for the Olympiad Society of Pakistan. An intro film plays on its own, then visitors pick an olympiad card that flies them through a door into its own world, with pop-up panels for how it works, dates, about and FAQ, guided by a one-eyed geometric mascot. Illustrated, deep navy and green, like an interactive student competition launch site.">
 <meta name="description" content="The Olympiad Society of Pakistan connects Pakistani students with international academic olympiads. Discover your potential, challenge your intellect, and represent Pakistan on the global academic stage.">
 <meta name="theme-color" content="#0E1330">
 <!-- DEPLOY STEP: set og:url and og:image to absolute URLs on the live domain -->
@@ -14,11 +14,11 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,4 56,18 56,46 32,60 8,46 8,18' fill='%230E1330' stroke='%23FFB547' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%23F4EFE4'/%3E%3Ccircle cx='34' cy='32' r='5' fill='%230E1330'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="app.css">
 </head>
-<body>
+<body class="app">
 <a class="skip" href="#main">Skip to content</a>
 
-<!-- one fixed environment layer behind everything -->
 <div class="env" aria-hidden="true">
   <canvas class="env-stars" id="stars"></canvas>
   <div class="env-glow"></div>
@@ -27,7 +27,7 @@
 
 <!-- the guide: Pi follows the visitor through the whole site -->
 <div class="pi-guide" id="pi">
-  <div class="pi-bubble" id="piSay" aria-hidden="true">This way. Scroll to begin.</div>
+  <div class="pi-bubble" id="piSay" aria-hidden="true">Hi! I am Pi, your guide.</div>
   <svg class="pi-body" viewBox="0 0 100 100" aria-hidden="true">
     <defs>
       <radialGradient id="piCore" cx="50%" cy="45%" r="60%">
@@ -54,7 +54,7 @@
 </div>
 
 <header class="nav" id="nav">
-  <a class="brand" href="#top" aria-label="Olympiad Society of Pakistan, home">
+  <a class="brand" href="#/" aria-label="Olympiad Society of Pakistan, home">
     <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
       <ellipse cx="24" cy="24" rx="21" ry="8" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(-24 24 24)"/>
       <circle cx="24" cy="24" r="8" fill="#1FA67A"/>
@@ -62,97 +62,72 @@
     </svg>
     <span class="brand-text"><b>OSP</b><span>Olympiad Society of Pakistan</span></span>
   </a>
-  <nav aria-label="Main">
-    <ul class="nav-links">
-      <li><a href="#worlds">Olympiads</a></li>
-      <li><a href="#how">How it works</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#faq">FAQ</a></li>
-    </ul>
-  </nav>
   <a class="btn btn-spark nav-cta" href="register.html">Register now</a>
 </header>
 
 <main id="main" tabindex="-1">
 
-<!-- ============ HERO: the scroll journey ============ -->
-<section class="hero" id="top" aria-label="Introduction">
+<!-- ============ INTRO: the film plays on its own ============ -->
+<section class="screen intro" id="intro" data-screen="intro" aria-label="Introduction" hidden>
   <div class="stage" id="stage">
     <div class="poster" id="poster"></div>
-    <video id="heroVideo" preload="none" muted playsinline aria-hidden="true" tabindex="-1"></video>
+    <video id="heroVideo" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
     <div class="scrim" aria-hidden="true"></div>
-    <svg class="ring" viewBox="0 0 48 48" aria-hidden="true">
-      <circle cx="24" cy="24" r="20" fill="none" stroke="rgba(244,239,228,.18)" stroke-width="3"/>
-      <circle class="ring-fill" cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="126" style="stroke-dashoffset:var(--ld,126)"/>
-    </svg>
 
-    <div class="band b1" data-a="0" data-b="0.2" data-fx="rise">
+    <div class="band b1" data-a="0" data-b="0.24" data-fx="rise">
       <p class="kicker mono chip">Olympiad Society of Pakistan</p>
       <h1 class="split display">Curiosity <em>Changes</em> Everything.</h1>
       <p class="sub">Discover your potential. Challenge your intellect. Represent Pakistan on the global academic stage.</p>
-      <div class="cta-row">
-        <a class="btn btn-spark" href="#worlds">Explore olympiads</a>
-        <a class="btn btn-ghost" href="register.html">Register now</a>
-      </div>
     </div>
-
-    <div class="band b2" data-a="0.24" data-b="0.46" data-fx="drift">
+    <div class="band b2" data-a="0.26" data-b="0.52" data-fx="drift">
       <p class="kicker mono chip">01 · The descent</p>
       <h2 class="split display">Every champion started as a&nbsp;question.</h2>
     </div>
-
-    <div class="band b3" data-a="0.5" data-b="0.7" data-fx="depth">
+    <div class="band b3" data-a="0.52" data-b="0.78" data-fx="depth">
       <p class="kicker mono chip">02 · The arena</p>
       <h2 class="split display">Pakistan's students. The world's olympiads.</h2>
       <p class="sub">We open the doors to international competition, and walk you through every one.</p>
     </div>
-
-    <div class="band b4" data-a="0.76" data-b="1" data-fx="rise">
+    <div class="band b4" data-a="0.8" data-b="1" data-fx="rise">
       <p class="kicker mono chip">03 · Your move</p>
       <h2 class="split display">Choose your olympiad.</h2>
-      <div class="cta-row">
-        <a class="btn world-btn ai" href="#world-ai"><span class="dot"></span>Artificial Intelligence</a>
-        <a class="btn world-btn chem" href="#world-chem"><span class="dot"></span>Chemistry</a>
-      </div>
     </div>
 
-    <div class="scroll-cue mono" aria-hidden="true"><span></span>Scroll</div>
-    <a class="skip-intro mono" href="#worlds">Skip intro <span aria-hidden="true">↓</span></a>
+    <div class="intro-bar" aria-hidden="true"><i id="introBar"></i></div>
+    <button class="skip-intro mono" type="button" id="skipIntro">Skip intro <span aria-hidden="true">→</span></button>
   </div>
 </section>
 
-<!-- ============ THE ORBIT ============ -->
-<section class="orbit-sec" id="worlds" aria-labelledby="orbit-h">
-  <div class="orbit-copy reveal">
-    <p class="kicker mono">Olympiads · 2 open now · more coming</p>
-    <h2 id="orbit-h" class="display">Two olympiads are open. Pick yours.</h2>
-    <p class="lede">Artificial Intelligence and Chemistry are open to Pakistani students now. More subjects open as each new olympiad is confirmed. Tap a glowing one to see how it works.</p>
-    <div class="orbit-legend mono" id="orbitLegend">
-      <a href="#world-ai" class="leg ai"><span></span>Artificial Intelligence · open</a>
-      <a href="#world-chem" class="leg chem"><span></span>Chemistry · open</a>
-      <span class="leg soon"><span></span>9 more · coming soon</span>
+<!-- ============ HOME: one screen, pick an olympiad ============ -->
+<section class="screen home" id="home" data-screen="home" aria-labelledby="home-h" hidden>
+  <div class="home-bg" aria-hidden="true"><img src="assets/hero-end.jpg" alt="" width="1600" height="900"></div>
+  <div class="home-inner" data-pi="orbit" data-pi-spot="tr">
+    <div class="home-copy">
+      <p class="kicker mono chip">Olympiad Society of Pakistan</p>
+      <h1 id="home-h" class="display">Choose your <em>olympiad.</em></h1>
+      <p class="sub" id="homeSub">Two olympiads are open to Pakistani students. Pick one to step inside.</p>
+    </div>
+    <div class="ocards" id="ocards" role="list"></div>
+    <div class="home-actions">
+      <button class="chip-btn" type="button" data-go="#/why"><span class="dot" style="--c:var(--green-2)"></span>Why take part</button>
+      <button class="chip-btn" type="button" data-go="#/dates"><span class="dot" style="--c:var(--spark)"></span>Upcoming dates</button>
+      <button class="chip-btn" type="button" data-go="#/intro"><span class="dot" style="--c:var(--muted-light)"></span>Replay intro</button>
     </div>
   </div>
-  <div class="orbit-stage" data-pi="orbit">
-    <canvas id="orbitCanvas" aria-label="An interactive orbit of eleven subject planets. Artificial Intelligence and Chemistry are lit; the others are marked coming soon." role="img"></canvas>
-    <p class="orbit-tip mono" id="orbitTip" aria-hidden="true">Drag to spin</p>
-  </div>
 </section>
 
-<!-- ============ WORLD 01 · AI ============ -->
-<section class="door door-ai" id="enter-ai" data-pi="door-ai" data-src="assets/door-ai.mp4" style="--w:#3DD6F5" aria-label="Entering the Artificial Intelligence Olympiad">
-  <div class="door-stage">
-    <img class="door-still" src="assets/door-ai-end.jpg" alt="" loading="lazy" width="1600" height="900">
-    <img class="door-poster" src="assets/doors.jpg" alt="" loading="lazy" width="1600" height="900">
-    <video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-    <div class="door-cap"><p class="kicker mono">Olympiad 01</p><p class="door-title display">Artificial Intelligence</p></div>
-  </div>
-</section>
-
-<section class="wsec wsec-ai" id="world-ai" data-olympiad="ai" style="--w:#3DD6F5;--w2:#1B6FA8" aria-labelledby="ai-h">
-  <div class="wsec-bg" data-parallax="0.16"><img src="assets/4-ai-lab.jpg" alt="" loading="lazy" width="1920" height="1080"></div>
+<!-- ============ OLYMPIAD 01 · AI ============ -->
+<section class="screen oview wsec wsec-ai" id="world-ai" data-screen="o-ai" data-olympiad="ai" style="--w:#3DD6F5;--w2:#1B6FA8" aria-label="Artificial Intelligence Olympiad" hidden>
+  <div class="wsec-bg"><img src="assets/4-ai-lab.jpg" alt="" loading="lazy" width="1920" height="1080"></div>
   <canvas class="wsec-fx" data-fx="net" aria-hidden="true"></canvas>
-  <div class="wsec-intro reveal" data-pi="ai">
+  <div class="ov-bar">
+    <button class="ov-back mono" type="button" data-go="#/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>All olympiads</button>
+    <div class="ov-tabs" role="tablist" aria-label="Sections"><button class="ov-tab mono" role="tab" type="button" id="tab-ai-overview" aria-controls="pane-ai-overview" data-tab="overview">Overview</button><button class="ov-tab mono" role="tab" type="button" id="tab-ai-numbers" aria-controls="pane-ai-numbers" data-tab="numbers">Numbers</button><button class="ov-tab mono" role="tab" type="button" id="tab-ai-journey" aria-controls="pane-ai-journey" data-tab="journey">Road to Moscow</button><i class="ov-ink" aria-hidden="true"></i></div>
+    <a class="btn btn-spark ov-reg" href="register.html?o=ai">Register</a>
+  </div>
+  <div class="ov-panes">
+    <div class="ov-pane" role="tabpanel" id="pane-ai-overview" aria-labelledby="tab-ai-overview" data-pane="overview" data-pi="ai" data-pi-z="1" data-pi-spot="tr" hidden>
+<div class="wsec-intro" >
     <p class="mono world-tag"><span class="dot"></span>Olympiad 01 · Artificial Intelligence</p>
     <h2 id="ai-h" class="display">Teach a machine <span class="hl">to think.</span></h2>
     <p class="lede">The Asia-Pacific Olympiad in Artificial Intelligence brings secondary-school students from across the region together to solve practical machine-learning and AI tasks, on the same standard as the International Olympiad in AI.</p>
@@ -163,8 +138,10 @@
       <div><dt>OSP deadline</dt><dd data-field="osp_deadline">[To be announced]</dd></div>
     </dl>
   </div>
-
-  <div class="stats reveal" data-pi="ai-stats">
+  <p class="world-note mono">Dates and rules are from the official APOAI 2027 page and can change. OSP is not yet a confirmed partner or Local Organiser.</p>
+    </div>
+    <div class="ov-pane" role="tabpanel" id="pane-ai-numbers" aria-labelledby="tab-ai-numbers" data-pane="numbers" data-pi="ai-stats" data-pi-z="1" data-pi-spot="br" hidden>
+  <div class="stats">
     <div class="stat"><b class="display" data-count="128">0</b><span>contestants at the first APOAI</span></div>
     <div class="stat"><b class="display" data-count="18">0</b><span>countries and regions</span></div>
     <div class="stat"><b class="display" data-count="10">0</b><span>gold medals awarded</span></div>
@@ -175,7 +152,10 @@
     <p class="src mono">APOAI 2026, hosted by China · Source: apoai.org</p>
   </div>
 
-  <div class="journey" data-pi="ai-journey" style="--n:5">
+
+    </div>
+    <div class="ov-pane" role="tabpanel" id="pane-ai-journey" aria-labelledby="tab-ai-journey" data-pane="journey" data-pi="ai-journey" data-pi-z="1" data-pi-spot="tr" hidden>
+  <div class="journey" style="--n:5">
     <div class="j-sticky">
       <div class="j-head">
         <p class="kicker mono">Inside APOAI 2027 · the road to Moscow</p>
@@ -193,23 +173,27 @@
       <div class="j-bar" aria-hidden="true"><i></i></div>
     </div>
   </div>
-  <p class="world-note mono">Dates and rules are from the official APOAI 2027 page and can change. OSP is not yet a confirmed partner or Local Organiser.</p>
-</section>
 
-<!-- ============ WORLD 02 · CHEMISTRY ============ -->
-<section class="door door-chem" id="enter-chem" data-pi="door-chem" data-src="assets/door-chem.mp4" style="--w:#E9508A" aria-label="Entering the Chemistry Olympiad">
-  <div class="door-stage">
-    <img class="door-still" src="assets/door-chem-end.jpg" alt="" loading="lazy" width="1600" height="900">
-    <img class="door-poster" src="assets/doors.jpg" alt="" loading="lazy" width="1600" height="900">
-    <video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-    <div class="door-cap"><p class="kicker mono">Olympiad 02</p><p class="door-title display">Chemistry</p></div>
+    </div>
+  </div>
+  <div class="ov-pager">
+    <button class="ov-prev mono" type="button" data-step="-1"><span aria-hidden="true">←</span> <span class="lbl"></span></button>
+    <button class="ov-next mono" type="button" data-step="1"><span class="lbl"></span> <span aria-hidden="true">→</span></button>
   </div>
 </section>
 
-<section class="wsec wsec-chem" id="world-chem" data-olympiad="chemistry" style="--w:#E9508A;--w2:#8A2E6B" aria-labelledby="chem-h">
-  <div class="wsec-bg" data-parallax="0.16"><img src="assets/5-chemistry-lab.jpg" alt="" loading="lazy" width="1920" height="1080"></div>
+<!-- ============ OLYMPIAD 02 · CHEMISTRY ============ -->
+<section class="screen oview wsec wsec-chemistry" id="world-chem" data-screen="o-chemistry" data-olympiad="chemistry" style="--w:#E9508A;--w2:#8A2E6B" aria-label="Chemistry Olympiad" hidden>
+  <div class="wsec-bg"><img src="assets/5-chemistry-lab.jpg" alt="" loading="lazy" width="1920" height="1080"></div>
   <canvas class="wsec-fx" data-fx="hex" aria-hidden="true"></canvas>
-  <div class="wsec-intro reveal" data-pi="chem">
+  <div class="ov-bar">
+    <button class="ov-back mono" type="button" data-go="#/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>All olympiads</button>
+    <div class="ov-tabs" role="tablist" aria-label="Sections"><button class="ov-tab mono" role="tab" type="button" id="tab-chemistry-overview" aria-controls="pane-chemistry-overview" data-tab="overview">Overview</button><button class="ov-tab mono" role="tab" type="button" id="tab-chemistry-numbers" aria-controls="pane-chemistry-numbers" data-tab="numbers">Numbers</button><button class="ov-tab mono" role="tab" type="button" id="tab-chemistry-history" aria-controls="pane-chemistry-history" data-tab="history">30 years</button><button class="ov-tab mono" role="tab" type="button" id="tab-chemistry-rounds" aria-controls="pane-chemistry-rounds" data-tab="rounds">The rounds</button><i class="ov-ink" aria-hidden="true"></i></div>
+    <a class="btn btn-spark ov-reg" href="register.html?o=chemistry">Register</a>
+  </div>
+  <div class="ov-panes">
+    <div class="ov-pane" role="tabpanel" id="pane-chemistry-overview" aria-labelledby="tab-chemistry-overview" data-pane="overview" data-pi="chem" data-pi-z="1" data-pi-spot="tr" hidden>
+<div class="wsec-intro" >
     <p class="mono world-tag"><span class="dot"></span>Olympiad 02 · Chemistry</p>
     <h2 id="chem-h" class="display">Build matter <span class="hl">from scratch.</span></h2>
     <p class="lede">The International Mendeleev Chemistry Olympiad grew out of the old All-Union olympiad and is now a flagship project of Lomonosov Moscow State University and the Andrey Melnichenko Foundation. In 2026 it held its 60th edition.</p>
@@ -220,8 +204,9 @@
       <div><dt>Eligibility · fee</dt><dd>[To be announced]</dd></div>
     </dl>
   </div>
-
-  <div class="stats reveal" data-pi="chem-stats">
+    </div>
+    <div class="ov-pane" role="tabpanel" id="pane-chemistry-numbers" aria-labelledby="tab-chemistry-numbers" data-pane="numbers" data-pi="chem-stats" data-pi-z="1" data-pi-spot="br" hidden>
+  <div class="stats">
     <div class="stat"><b class="display" data-count="60">0</b><span>editions so far</span></div>
     <div class="stat"><b class="display" data-count="37">0</b><span>countries in 2026</span></div>
     <div class="stat"><b class="display" data-count="161">0</b><span>students in 2026</span></div>
@@ -229,7 +214,10 @@
     <p class="src mono">Source: mendeleevolympiad.org</p>
   </div>
 
-  <div class="route" data-pi="chem-route" data-pi-dock="left">
+
+    </div>
+    <div class="ov-pane" role="tabpanel" id="pane-chemistry-history" aria-labelledby="tab-chemistry-history" data-pane="history" data-pi="chem-route" data-pi-z="1" data-pi-spot="tc" hidden>
+  <div class="route">
     <div class="r-sticky">
       <div class="r-head">
         <p class="kicker mono">Thirty years on the road</p>
@@ -244,7 +232,10 @@
     </div>
   </div>
 
-  <div class="rounds reveal" data-pi="chem-rounds">
+
+    </div>
+    <div class="ov-pane" role="tabpanel" id="pane-chemistry-rounds" aria-labelledby="tab-chemistry-rounds" data-pane="rounds" data-pi="chem-rounds" data-pi-z="1" data-pi-spot="tr" hidden>
+  <div class="rounds">
     <div class="rounds-head">
       <p class="kicker mono">How the olympiad runs</p>
       <h3 class="display">Three rounds. <span class="hl">One periodic table.</span></h3>
@@ -256,54 +247,92 @@
     </div>
     <p class="world-note mono">Past papers with solutions are published on the official site for every recent year. OSP will point students to them once preparation starts. OSP is not yet a confirmed partner.</p>
   </div>
-</section>
 
-<!-- ============ MISSION BOARD ============ -->
-<section class="board" id="board" aria-labelledby="board-h" data-pi="board">
-  <div class="board-inner reveal">
-    <div class="board-head">
-      <p class="kicker mono">Mission board</p>
-      <h2 id="board-h" class="display">Upcoming competitions</h2>
     </div>
-    <div class="board-table" role="table" aria-label="Upcoming competitions">
-      <div class="row head mono" role="row"><span role="columnheader">Competition</span><span role="columnheader">Subject</span><span role="columnheader">Registration closes</span><span role="columnheader">Status</span></div>
-      <div id="boardRows" role="rowgroup"><div class="row" role="row"><span role="cell" class="comp">Asia-Pacific Olympiad in AI</span><span role="cell" class="mono w-ai">AI</span><span role="cell" class="mono flip" data-flip="TBA">TBA</span><span role="cell"><span class="pill tbc">Details to be confirmed</span></span></div>
-      <div class="row" role="row"><span role="cell" class="comp">Intl. Mendeleev Chemistry Olympiad</span><span role="cell" class="mono w-chem">CHEM</span><span role="cell" class="mono flip" data-flip="TBA">TBA</span><span role="cell"><span class="pill tbc">Details to be confirmed</span></span></div></div>
-    </div>
-    <p class="note mono">OSP is in discussion with these organisers. Neither is a confirmed partner yet.</p>
+  </div>
+  <div class="ov-pager">
+    <button class="ov-prev mono" type="button" data-step="-1"><span aria-hidden="true">←</span> <span class="lbl"></span></button>
+    <button class="ov-next mono" type="button" data-step="1"><span class="lbl"></span> <span aria-hidden="true">→</span></button>
   </div>
 </section>
 
-<!-- ============ HOW IT WORKS: flight path ============ -->
-<section class="how" id="how" aria-labelledby="how-h">
-  <div class="how-head reveal">
+<!-- ============ ANY NEW OLYMPIAD (filled from the database) ============ -->
+<section class="screen oview wsec wsec-gen" id="world-gen" data-screen="o-gen" data-olympiad="gen" style="--w:#2EC4B6;--w2:#1B6F6A" aria-label="Olympiad Olympiad" hidden>
+  <div class="wsec-bg"><img src="assets/doors.jpg" alt="" loading="lazy" width="1920" height="1080"></div>
+  <canvas class="wsec-fx" data-fx="net" aria-hidden="true"></canvas>
+  <div class="ov-bar">
+    <button class="ov-back mono" type="button" data-go="#/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>All olympiads</button>
+    <div class="ov-tabs" role="tablist" aria-label="Sections"><button class="ov-tab mono" role="tab" type="button" id="tab-gen-overview" aria-controls="pane-gen-overview" data-tab="overview">Overview</button><button class="ov-tab mono" role="tab" type="button" id="tab-gen-numbers" aria-controls="pane-gen-numbers" data-tab="numbers">Numbers</button><button class="ov-tab mono" role="tab" type="button" id="tab-gen-steps" aria-controls="pane-gen-steps" data-tab="steps">How it works</button><i class="ov-ink" aria-hidden="true"></i></div>
+    <a class="btn btn-spark ov-reg" href="register.html?o=gen">Register</a>
+  </div>
+  <div class="ov-panes">
+    <div class="ov-pane" role="tabpanel" id="pane-gen-overview" aria-labelledby="tab-gen-overview" data-pane="overview" data-pi="gen" data-pi-z="1" data-pi-spot="tr" hidden>
+      <div class="wsec-intro">
+        <p class="mono world-tag"><span class="dot"></span><span data-g="tag"></span></p>
+        <h2 class="display" data-g="headline"></h2>
+        <p class="lede" data-g="summary"></p>
+        <dl class="facts mono" data-g="facts"></dl>
+        <p class="world-note mono" data-g="source"></p>
+      </div>
+    </div>
+    <div class="ov-pane" role="tabpanel" id="pane-gen-numbers" aria-labelledby="tab-gen-numbers" data-pane="numbers" data-pi="gen-stats" data-pi-z="1" data-pi-spot="br" hidden>
+      <div class="stats" data-g="stats"></div>
+    </div>
+    <div class="ov-pane" role="tabpanel" id="pane-gen-steps" aria-labelledby="tab-gen-steps" data-pane="steps" data-pi="gen-steps" data-pi-z="1" data-pi-spot="tr" hidden>
+      <div class="rounds">
+        <div class="rounds-head"><p class="kicker mono">How it works</p><h3 class="display">From selection <span class="hl">to medals.</span></h3></div>
+        <div class="round-cards" data-g="steps"></div>
+      </div>
+    </div>
+  </div>
+  <div class="ov-pager">
+    <button class="ov-prev mono" type="button" data-step="-1"><span aria-hidden="true">←</span> <span class="lbl"></span></button>
+    <button class="ov-next mono" type="button" data-step="1"><span class="lbl"></span> <span aria-hidden="true">→</span></button>
+  </div>
+</section>
+
+<!-- ============ the door: a card grows into a doorway and the camera flies through ============ -->
+<div class="door-fly" id="doorFly" aria-hidden="true" hidden>
+  <img class="door-poster" src="assets/doors.jpg" alt="" width="1600" height="900">
+  <video muted playsinline preload="auto" tabindex="-1"></video>
+  <div class="door-cap"><p class="kicker mono" id="doorKick">Olympiad</p><p class="door-title display" id="doorTitle"></p></div>
+  <button class="skip-intro mono door-skip" type="button" id="doorSkip">Skip <span aria-hidden="true">→</span></button>
+</div>
+
+<!-- ============ pop-up panels ============ -->
+<div class="sheet-wrap" id="sheet-how" data-sheet="how" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet wide light" role="dialog" aria-modal="true" aria-labelledby="how-h" data-pi="how" data-pi-z="2" data-pi-spot="beside" tabindex="-1">
+    <button class="sheet-x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     <p class="kicker mono">How it works</p>
     <h2 id="how-h" class="display">Four stops from your desk to the world stage.</h2>
-  </div>
   <div class="path-wrap">
     <svg class="flight" viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true">
       <path id="flightPath" d="M40 440 C 260 440, 260 120, 460 140 S 700 420, 860 360 S 1100 80, 1160 70" fill="none" stroke="rgba(14,19,48,.14)" stroke-width="2" stroke-dasharray="6 10"/>
       <path id="flightDraw" d="M40 440 C 260 440, 260 120, 460 140 S 700 420, 860 360 S 1100 80, 1160 70" fill="none" stroke="#1FA67A" stroke-width="3" stroke-linecap="round"/>
     </svg>
     <ol class="stops">
-      <li class="stop s1 reveal"><span class="num mono">01</span><h3>Choose an olympiad</h3><p>Pick the olympiad that excites you. We show only the competitions you are eligible for.</p></li>
-      <li class="stop s2 reveal"><span class="num mono">02</span><h3>Register and pay</h3><p>A short guided form that saves as you go. A guardian signs off for students under 18.</p></li>
-      <li class="stop s3 reveal"><span class="num mono">03</span><h3>Prepare</h3><p>Syllabus, past papers and preparation resources, all in your student dashboard.</p></li>
-      <li class="stop s4 reveal"><span class="num mono">04</span><h3>Compete, and get results</h3><p>Sit the olympiad, track your status, and see your results and certificate.</p></li>
+      <li class="stop s1"><span class="num mono">01</span><h3>Choose an olympiad</h3><p>Pick the olympiad that excites you. We show only the competitions you are eligible for.</p></li>
+      <li class="stop s2"><span class="num mono">02</span><h3>Register and pay</h3><p>A short guided form that saves as you go. A guardian signs off for students under 18.</p></li>
+      <li class="stop s3"><span class="num mono">03</span><h3>Prepare</h3><p>Syllabus, past papers and preparation resources, all in your student dashboard.</p></li>
+      <li class="stop s4"><span class="num mono">04</span><h3>Compete, and get results</h3><p>Sit the olympiad, track your status, and see your results and certificate.</p></li>
     </ol>
   </div>
-</section>
 
-<!-- ============ WHY: the hold interaction ============ -->
-<section class="why" id="why" aria-labelledby="why-h">
+  </div>
+</div>
+<div class="sheet-wrap" id="sheet-why" data-sheet="why" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="why-h" data-pi="why" data-pi-z="2" data-pi-spot="beside" tabindex="-1">
+    <button class="sheet-x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <p class="kicker mono">Why take part</p>
+    <h2 id="why-h" class="display">The green blazer travels far.</h2>
   <div class="why-grid">
-    <div class="why-art reveal">
+    <div class="why-art">
       <img src="assets/3-hero-olympiad-arena.jpg" alt="Two Pakistani students in green blazers walk into a glass-domed international olympiad arena, led by Pi." loading="lazy" width="1920" height="1080">
     </div>
-    <div class="why-copy reveal">
-      <p class="kicker mono">Why take part</p>
-      <h2 id="why-h" class="display">The green blazer travels far.</h2>
-      <p class="lede">An olympiad is more than an exam. It is a room full of the sharpest young minds on the planet, and a seat at that table for Pakistan.</p>
+    <div class="why-copy">
+            <p class="lede">An olympiad is more than an exam. It is a room full of the sharpest young minds on the planet, and a seat at that table for Pakistan.</p>
       <div class="hold" id="hold">
         <button class="hold-btn" id="holdBtn" aria-describedby="hold-hint">
           <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="hold-track"/><circle cx="60" cy="60" r="52" class="hold-fill"/></svg>
@@ -319,32 +348,51 @@
       </ul>
     </div>
   </div>
-</section>
 
-<!-- ============ ABOUT ============ -->
-<section class="about" id="about" aria-labelledby="about-h">
-  <div class="about-inner">
-    <div class="about-copy reveal">
-      <p class="kicker mono">Who we are</p>
-      <h2 id="about-h" class="display">The launchpad for Pakistan's brightest minds.</h2>
-      <p>The Olympiad Society of Pakistan exists to connect Pakistani students with national and international academic olympiads, to make those opportunities accessible to every curious student, and to build a community that takes on the world's hardest problems for the joy of it.</p>
+  </div>
+</div>
+<div class="sheet-wrap" id="sheet-dates" data-sheet="dates" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="board-h" data-pi="board" data-pi-z="2" data-pi-spot="beside" tabindex="-1">
+    <button class="sheet-x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <p class="kicker mono">Mission board</p>
+    <h2 id="board-h" class="display">Upcoming competitions</h2>
+    <div class="board-table" role="table" aria-label="Upcoming competitions">
+      <div class="row head mono" role="row"><span role="columnheader">Competition</span><span role="columnheader">Subject</span><span role="columnheader">Registration closes</span><span role="columnheader">Status</span></div>
+      <div id="boardRows" role="rowgroup"><div class="row" role="row"><span role="cell" class="comp">Asia-Pacific Olympiad in AI</span><span role="cell" class="mono w-ai">AI</span><span role="cell" class="mono flip" data-flip="TBA">TBA</span><span role="cell"><span class="pill tbc">Details to be confirmed</span></span></div>
+      <div class="row" role="row"><span role="cell" class="comp">Intl. Mendeleev Chemistry Olympiad</span><span role="cell" class="mono w-chem">CHEM</span><span role="cell" class="mono flip" data-flip="TBA">TBA</span><span role="cell"><span class="pill tbc">Details to be confirmed</span></span></div></div>
     </div>
-    <ul class="stats reveal" aria-label="OSP in numbers, to be confirmed">
-      <li><span class="stat display" data-count="0">[X]</span><span class="mono">students registered</span></li>
+    <p class="note mono">OSP is in discussion with these organisers. Neither is a confirmed partner yet.</p>
+  </div>
+</div>
+<div class="sheet-wrap" id="sheet-about" data-sheet="about" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet light" role="dialog" aria-modal="true" aria-labelledby="about-h" data-pi="about" data-pi-z="2" data-pi-spot="beside" tabindex="-1">
+    <button class="sheet-x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <p class="kicker mono">Who we are</p>
+    <h2 id="about-h" class="display">The launchpad for Pakistan's brightest minds.</h2>
+  <div class="about-inner">
+    <div class="about-copy">
+            <p>The Olympiad Society of Pakistan exists to connect Pakistani students with national and international academic olympiads, to make those opportunities accessible to every curious student, and to build a community that takes on the world's hardest problems for the joy of it.</p>
+    </div>
+    <ul class="stats" aria-label="OSP in numbers, to be confirmed">
+      <li><span class="stat display">[X]</span><span class="mono">students registered</span></li>
       <li><span class="stat display">[Y]</span><span class="mono">partner schools</span></li>
       <li><span class="stat display">2</span><span class="mono">olympiads open</span></li>
     </ul>
   </div>
-</section>
 
-<!-- ============ FAQ ============ -->
-<section class="faq" id="faq" aria-labelledby="faq-h">
-  <div class="faq-inner">
-    <div class="faq-head reveal">
-      <p class="kicker mono">Questions</p>
-      <h2 id="faq-h" class="display">Asked by students and parents.</h2>
-    </div>
-    <div class="faq-list reveal">
+    <div class="sheet-foot mono"><a href="register.html">Register</a><a href="admin.html">Team login</a><a href="#/faq">FAQ</a></div>
+    <p class="mono small">Illustrations are AI-generated concept art. Statistics, fees and dates in [brackets] are placeholders until confirmed. © 2026 Olympiad Society of Pakistan.</p>
+  </div>
+</div>
+<div class="sheet-wrap" id="sheet-faq" data-sheet="faq" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="faq-h" data-pi="faq" data-pi-z="2" data-pi-spot="beside" tabindex="-1">
+    <button class="sheet-x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <p class="kicker mono">Questions</p>
+    <h2 id="faq-h" class="display">Asked by students and parents.</h2>
+    <div class="faq-list">
       <details><summary>Who can take part?</summary><p>School and college students in Pakistan, and university students where an olympiad allows it. Each olympiad sets its own age and grade categories, which we publish on its page as soon as they are confirmed.</p></details>
       <details><summary>How much does it cost?</summary><p>Fees depend on the olympiad and are set with each organiser. They will be shown clearly before you register. [Fee information to be announced]</p></details>
       <details><summary>Is it online or in person?</summary><p>It depends on the olympiad and the round. Each competition page states the format before registration opens.</p></details>
@@ -352,38 +400,27 @@
       <details><summary>Will I get a certificate?</summary><p>Participants receive certificates in line with each olympiad's rules, with medals and honours for top performers.</p></details>
       <details><summary>Are APOAI and Mendeleev official partners of OSP?</summary><p>Not yet. We are working to bring both olympiads to Pakistani students, and we will announce any partnership only once it is formally agreed.</p></details>
     </div>
-  </div>
-</section>
 
-<!-- ============ FINAL CALL ============ -->
-<section class="final" id="register" aria-labelledby="final-h">
-  <div class="final-inner reveal">
-    <p class="kicker mono">Registration</p>
-    <h2 id="final-h" class="display">Your olympiad starts here.</h2>
-    <p class="lede">Pick your olympiad, tell us about yourself, and our team will contact you with the selection details for Pakistan.</p>
-    <div class="final-cta">
-      <a class="btn btn-spark btn-big" href="register.html">Start your registration</a>
-      <p class="mono final-note">Four short steps · takes about 3 minutes · a parent or guardian confirms at the end</p>
-    </div>
   </div>
-</section>
+</div>
 
 </main>
 
-<footer class="foot">
-  <div class="foot-inner">
-    <div><b class="display">OSP</b><p>Olympiad Society of Pakistan</p></div>
-    <ul class="mono"><li><a href="#worlds">Olympiads</a></li><li><a href="#about">About</a></li><li><a href="#faq">FAQ</a></li><li><a href="#register">Contact</a></li><li><a href="#">Privacy policy</a></li><li><a href="#">Terms</a></li></ul>
-    <p class="mono small">Illustrations are AI-generated concept art. Statistics, fees and dates in [brackets] are placeholders until confirmed. © 2026 Olympiad Society of Pakistan.</p>
-  </div>
-</footer>
+<!-- ============ the dock: move around with buttons ============ -->
+<nav class="dock" id="dock" aria-label="Main">
+  <button type="button" data-go="#/" data-k="home"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
+  <button type="button" data-go="#/how" data-k="how"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18c3 0 3-9 7-9s4 6 7 6"/><circle cx="5" cy="18" r="1.6"/><circle cx="19" cy="15" r="1.6"/></svg><span>How it works</span></button>
+  <button type="button" data-go="#/dates" data-k="dates"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Dates</span></button>
+  <button type="button" data-go="#/about" data-k="about"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8v.01"/></svg><span>About</span></button>
+  <button type="button" data-go="#/faq" data-k="faq"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v10H9l-4 4z"/><path d="M10 9.5a2 2 0 1 1 2.5 2V13"/></svg><span>FAQ</span></button>
+</nav>
 
 <script src="assets/vendor/supabase.js"></script>
 <script src="config.js"></script>
 <script src="osp-data.js"></script>
 <script src="pi.js"></script>
-<script src="main.js"></script>
 <script src="worlds.js"></script>
+<script src="app.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
