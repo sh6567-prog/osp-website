@@ -28,10 +28,14 @@ pi.appendChild(voiceBtn);
 const VOICE_LINES = ["Hello! I am Pi. Now you can hear me too.", "This way. Scroll to begin the journey.", "Two olympiads are open. Tap one to see how it works.", "Through the blue door. Hold on!", "Pink door next. Chemistry!", "The AI Olympiad. Here is exactly how it works.", "The first Asia-Pacific AI Olympiad had 128 contestants. Pakistan wants in.", "Keep scrolling. I will walk you to contest day.", "The Chemistry Olympiad. Here is exactly how it works.", "Sixty editions. That is a lot of chemistry.", "Scroll and watch thirty years of the Mendeleev unfold.", "Two theory rounds, then the real lab. My favourite part.", "Dates land here the moment they are confirmed.", "Four stops. I will be with you at every one.", "Go on. Press and hold the green button.", "We are building something big for Pakistan.", "Ask away. Parents ask the best questions.", "Your olympiad starts here. Shabash!", "In 2020 it went online. Chemistry did not stop.", "Brazil 2025: forty countries! The biggest yet.", "Sixty editions. Pakistan could be in the next one.", "Looking sharp. Now you are ready.", "Shabash! You are on the list.", "Hi! I am Pi, your guide.", "Curious? Good. That is the whole idea.", "Keep scrolling, there is more to find.", "Tap the speaker and I will talk out loud.", "Step one: get picked for the national team.", "Four contestants. One flag.", "Practice round first. Breathe.", "Six hours. Just you and the data.", "And this is where medals happen!"];
 const CLIP = new Map(VOICE_LINES.map((t, i) => [t, 'assets/voice/pi-' + String(i + 1).padStart(2, '0') + '.mp3']));
 let voiceOn = false, clip = null;
-try { voiceOn = localStorage.getItem('osp-pi-voice') === 'on'; } catch (e) {}
+try { voiceOn = localStorage.getItem('osp-pi-voice') !== 'off'; } catch (e) { voiceOn = true; }
+let unlocked = false, pendingLine = '';
+const unlock = () => { if (unlocked) return; unlocked = true; if (pendingLine && voiceOn) { const t = pendingLine; pendingLine = ''; speak(t); } };
+['pointerdown', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, unlock, { once: true, capture: true, passive: true }));
 function speak(text) {
   if (!voiceOn || document.hidden) return;
   const src = CLIP.get(text); if (!src) return;
+  if (!unlocked) { pendingLine = text; return; }
   if (clip) { clip.pause(); clip.onended = null; }
   clip = new Audio(src); clip.volume = 0.9;
   clip.onplaying = () => pi.classList.add('speaking');
@@ -128,6 +132,121 @@ function pickTarget() {
   return best;
 }
 
+
+/* ---------- guided tour: on each screen Pi walks you through it, line by line, flying to what it talks about ---------- */
+const TOUR = {
+  top: [{ t: 'Hi! I am Pi, your guide.', m: 'happy' }],
+  orbit: [
+    { at: '.home-copy h1', t: 'Welcome! I am Pi, your guide to the world of olympiads.', m: 'happy' },
+    { at: '#ocards', pos: 'ar', t: 'Two olympiads are open. Tap one to see how it works.', m: 'wow' },
+    { at: '.home-actions', t: 'Not sure yet? Tap Why take part, and I will show you.', m: 'think' }
+  ],
+  ai: [
+    { at: 'h2', t: 'The AI Olympiad. Here is exactly how it works.', m: 'happy' },
+    { at: '.facts', t: 'Here are the key facts: the next edition, who can enter, and our deadline.', m: 'think' },
+    { sel: '.ov-tabs', t: 'Tap Numbers next, or use the arrow at the bottom.', m: 'happy' }
+  ],
+  'ai-stats': [
+    { at: '.stat', t: 'The first Asia-Pacific AI Olympiad had 128 contestants. Pakistan wants in.', m: 'wow' },
+    { at: '.stat-clock', t: 'Contest day is six hours long, and you work on your own.', m: 'think' }
+  ],
+  'ai-journey': [{ at: '.j-head h3', t: 'Five stops between you and a medal. Watch, or use the arrows.', m: 'happy' }],
+  chem: [
+    { at: 'h2', t: 'The Chemistry Olympiad. Here is exactly how it works.', m: 'wow' },
+    { at: '.facts', t: 'The next dates are coming soon. They will appear right here.', m: 'think' },
+    { sel: '.ov-tabs', t: 'Tap through the numbers, thirty years of history, and the rounds.', m: 'happy' }
+  ],
+  'chem-stats': [
+    { at: '.stat', t: 'Sixty editions. That is a lot of chemistry.', m: 'wow' },
+    { at: '.stat:nth-child(3)', t: 'In 2026, 161 students from 37 countries took part.', m: 'happy' }
+  ],
+  'chem-route': [{ at: '.r-head h3', t: 'Watch thirty years of the Mendeleev Olympiad draw itself.', m: 'think' }],
+  'chem-rounds': [{ at: '.round-cards', t: 'Two theory rounds, then the real lab. My favourite part.', m: 'happy' }],
+  gen: [{ at: 'h2', t: 'Here is how this olympiad works.', m: 'happy' }],
+  how: [
+    { at: 'h2', t: 'Four stops. I will be with you at every one.', m: 'happy' },
+    { at: '.s1', pos: 'b', t: 'First, choose the olympiad that excites you.', m: 'think' },
+    { at: '.s2', pos: 'b', t: 'Then register. A parent or guardian signs off.', m: 'happy' },
+    { at: '.s3', pos: 'b', t: 'Prepare with past papers and resources.', m: 'think' },
+    { at: '.s4', pos: 'b', t: 'Then compete, and collect your results!', m: 'wow' }
+  ],
+  why: [{ at: '.hold', t: 'Go on. Press and hold the green button.', m: 'think' }],
+  board: [{ at: '.board-table', t: 'Dates land here the moment they are confirmed.', m: 'happy' }],
+  about: [
+    { at: 'h2', t: 'We are building something big for Pakistan.', m: 'happy' },
+    { at: '.stats', t: 'These numbers fill in as students join.', m: 'think' }
+  ],
+  faq: [{ at: '.faq-list', t: 'Ask away. Parents ask the best questions.', m: 'happy' }],
+  register: [{ t: 'Your olympiad starts here. Shabash!', m: 'happy' }]
+};
+let tour = null, tourEl = null, tourTimer = null, tourPos = null;
+const toured = new Set();
+function tourRoot() {
+  return document.querySelector('.sheet-wrap:not([hidden]):not(.closing) .sheet')
+    || document.querySelector('.screen:not([hidden]):not(.leave) .ov-pane:not([hidden])')
+    || document.querySelector('.screen:not([hidden]):not(.leave)') || document.body;
+}
+function focusOn(el) {
+  document.querySelectorAll('.pi-focus').forEach(x => x !== el && x.classList.remove('pi-focus'));
+  if (el) el.classList.add('pi-focus');
+}
+function startTour(key) {
+  clearTimeout(tourTimer); focusOn(null); tourEl = null;
+  const steps = TOUR[key]; if (!steps) { tour = null; return; }
+  tour = { key, steps: toured.has(key) ? steps.slice(0, 1) : steps, i: -1 };
+  toured.add(key);
+  nextStep();
+}
+function nextStep() {
+  clearTimeout(tourTimer);
+  if (!tour) return;
+  const st = tour.steps[++tour.i];
+  if (!st) { focusOn(null); tour = null; return; }
+  const root = tourRoot(), sel = st.at || st.sel;
+  tourEl = sel ? (root.querySelector(sel) || document.querySelector('.screen:not([hidden]):not(.leave) ' + sel)) : null;
+  if (tourEl && tourEl.getBoundingClientRect().width === 0) tourEl = null;
+  if (tourEl && !RM.matches) {
+    const r = tourEl.getBoundingClientRect(), sc = tourEl.closest('.screen,.sheet');
+    if (sc && (r.top < 120 || r.bottom > innerHeight - 40)) tourEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+  tourPos = st.pos || null;
+  focusOn(tourEl);
+  computeTarget(); launch(); if (!raf) raf = requestAnimationFrame(frame);
+  const key = tour.key;
+  setTimeout(() => {
+    if (!tour || tour.key !== key) return;
+    lastLine = ''; say(st.t, 5200); if (st.m) mood(st.m, 2600);
+    waitFor(st.t, () => { if (tour && tour.key === key) nextStep(); });
+  }, tour.i === 0 ? 450 : 650);
+}
+/* wait until the line has been heard (recording) or read (text) */
+function waitFor(text, cb) {
+  const readMs = Math.max(2600, 1200 + text.length * 48);
+  if (clip && CLIP.get(text) && voiceOn && !clip.paused) {
+    const c = clip; let done = false;
+    const go = () => { if (done) return; done = true; tourTimer = setTimeout(cb, 700); };
+    c.addEventListener('ended', go, { once: true }); c.addEventListener('error', go, { once: true });
+    tourTimer = setTimeout(go, 12000);
+  } else tourTimer = setTimeout(cb, readMs);
+}
+/* where Pi floats while it talks about something: beside it, clear of the text */
+function contentRect(el) {
+  const rg = document.createRange(); rg.selectNodeContents(el);
+  const a = rg.getBoundingClientRect(), b = el.getBoundingClientRect();
+  return a.width && a.height ? { left: Math.max(a.left, b.left), right: Math.min(a.right, b.right), top: b.top, bottom: b.bottom, width: a.width, height: b.height } : b;
+}
+function besideTarget(el, s, pos) {
+  const r = contentRect(el), B = 270, G = 18;
+  let x, y, side = 'r';
+  if (pos === 'ar') { x = r.right - s; y = r.top - s - 6; side = 'l'; }
+  else if (pos === 'b') { x = r.left + 10; y = r.bottom + 10; }
+  else if (r.right + G + s + B < innerWidth) { x = r.right + G; y = r.top + Math.min(16, r.height / 2 - s / 2); }
+  else if (r.left - G - s - B > 0) { x = r.left - G - s; y = r.top + Math.min(16, r.height / 2 - s / 2); side = 'l'; }
+  else if (r.bottom + s + 30 < innerHeight - 10) { x = Math.min(r.left + 24, innerWidth - s - B - 20); y = r.bottom + 12; }
+  else { x = Math.min(r.left + 24, innerWidth - s - B - 20); y = r.top - s - 12; }
+  return { x: Math.min(Math.max(12, x), innerWidth - s - 12), y: Math.min(Math.max(70, y), innerHeight - s - 16), side };
+}
+
 /* ---------- flight ---------- */
 let px = null, py = null, tx = 0, ty = 0, raf = null, current = null, flight = null, side = 1, prevX = 0, prevY = 0;
 const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -135,7 +254,10 @@ const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 function computeTarget() {
   const s = SIZE(), h = home();
   const hit = pickTarget(), dock = !(NARROW.matches || RM.matches);
-  if (dock && hit && hit.a.key !== 'top') {
+  let tourSide = null;
+  if (APP && dock && tourEl && tourEl.isConnected && tourEl.getBoundingClientRect().width) {
+    const b = besideTarget(tourEl, s, tourPos); tx = b.x; ty = b.y; tourSide = b.side;
+  } else if (dock && hit && hit.a.key !== 'top') {
     const r = hit.r;
     let x, y;
     const spot = hit.a.el.dataset.piSpot, M = Math.max(24, innerWidth * 0.035);
@@ -162,11 +284,13 @@ function computeTarget() {
   const key = hit ? hit.a.key : 'top';
   if (key !== current) {
     const first = current === null;
-    current = key; const L = LINES[key];
+    current = key;
+    if (APP) { startTour(key); return; }
+    const L = LINES[key];
     if (!first) launch();
     if (L) setTimeout(() => { if (current === key) { say(L[0]); if (L[1]) mood(L[1], 2600); } }, first ? 0 : 450);
   }
-  pi.classList.toggle('left-bubble', tx + s + 270 > innerWidth);
+  pi.classList.toggle('left-bubble', tourSide ? tourSide === 'l' : tx + s + 270 > innerWidth);
 }
 
 /* start a curved flight from where Pi is now; the end point keeps tracking the live target */

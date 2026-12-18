@@ -257,3 +257,108 @@ body.in-intro .dock{transform:translate(-50%,160%);opacity:0}
 .sheet .why-grid{align-items:start}
 .sheet .why-art img{aspect-ratio:4/5;max-height:470px;width:100%;object-fit:cover}
 @media (max-width:900px){.sheet .why-art img{aspect-ratio:16/10;max-height:none}}
+
+/* ===== fit pass: every screen fits a laptop screen, menu moves to the top on desktop ===== */
+.pi-focus{animation:piFocus 1.8s ease-in-out infinite}
+@keyframes piFocus{50%{filter:drop-shadow(0 0 16px rgba(255,181,71,.5))}}
+.ocard .o-pill{position:static;align-self:flex-start;margin-bottom:auto}
+.ocard{justify-content:flex-start}
+
+@media (min-width:901px){
+  .dock{top:12px;bottom:auto;padding:4px;box-shadow:0 14px 40px -18px rgba(0,0,0,.7)}
+  body.in-intro .dock{transform:translate(-50%,-180%)}
+  .dock button{padding:8px 14px;font-size:.84rem}
+  .dock button svg{width:17px;height:17px}
+  .app .nav{padding:12px var(--pad)}
+  .home-inner{padding:92px var(--pad) 36px;gap:clamp(16px,3.2vh,36px)}
+  .home-copy h1{font-size:clamp(2.2rem,min(5.4vw,9vh),5.2rem)}
+  .home-copy .sub{margin-top:clamp(8px,1.6vh,16px)}
+  .ocard{min-height:clamp(190px,31vh,330px)}
+  .ov-bar{padding:70px var(--pad) 10px}
+  .ov-panes{min-height:0;padding:clamp(10px,2.2vh,28px) var(--pad) 92px}
+  .ov-pager{position:fixed;left:0;right:0;bottom:16px;max-width:none;padding:0 var(--pad);z-index:6;pointer-events:none}
+  .ov-pager>*{pointer-events:auto;backdrop-filter:blur(10px)}
+  .sheet-wrap{padding:76px 24px 24px}
+}
+@media (min-width:901px) and (max-width:1180px){
+  .dock button svg{display:none}
+  .dock button{padding:8px 11px}
+  .brand-text span{display:none}
+}
+
+/* type and spacing follow the screen height, so a pane fits without scrolling */
+.app .oview h2{font-size:clamp(2rem,min(5.4vw,8.4vh),5rem);margin:8px 0 clamp(10px,2vh,22px)}
+.app .oview .lede{font-size:clamp(.95rem,1.9vh,1.12rem);margin:0}
+.app .wsec .facts{margin-top:clamp(14px,3vh,34px);padding:clamp(10px,2vh,20px) 0}
+.app .oview .world-note{margin-top:clamp(10px,2.2vh,26px)}
+.app .oview .world-tag{margin-bottom:clamp(6px,1.4vh,16px)}
+.app .stat{padding:clamp(16px,2.6vh,26px) 22px clamp(14px,2.2vh,22px)}
+.app .stat b{font-size:clamp(2.2rem,min(4.6vw,8vh),4.2rem)}
+.app .j-head h3,.app .r-head h3,.app .rounds-head h3{font-size:clamp(1.6rem,min(3.4vw,5.6vh),3rem)}
+.app .j-sticky{gap:clamp(10px,2.2vh,28px)}
+.app .j-stop{min-height:0;padding:clamp(18px,3vh,30px) 26px}
+.app .j-num{font-size:clamp(3.4rem,8vh,5.4rem)}
+.app .j-viewport{padding-top:8px;padding-bottom:12px}
+.app .r-year{font-size:clamp(2.6rem,min(7vw,11vh),6.4rem)}
+.app .r-chart{height:clamp(140px,30vh,340px);min-height:0}
+.app .r-cap{margin:clamp(8px,2vh,30px) 0 6px}
+.app .round{padding:clamp(18px,3vh,30px) 24px}
+.app .round-cards{margin-top:clamp(14px,3vh,36px)}
+.app .r-ico{width:50px;height:50px;margin-bottom:clamp(10px,2vh,20px)}
+
+/* panels fit too */
+.sheet>h2{font-size:clamp(1.6rem,min(3.4vw,5.4vh),2.8rem);margin-bottom:clamp(12px,2.4vh,22px)}
+.sheet{padding:clamp(22px,3.4vh,44px) clamp(22px,3.4vw,48px)}
+.sheet .path-wrap{min-height:0;height:clamp(300px,calc(100svh - 300px),520px);margin-top:6px}
+.sheet .stops{height:100%}
+.sheet .s1,.sheet .s3{top:auto;bottom:0}
+.sheet .stop .num{width:40px;height:40px;margin-bottom:8px}
+.sheet .stop p{font-size:.9rem}
+.sheet .why-grid{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)}
+.sheet .why-art img{max-height:calc(100svh - 280px);aspect-ratio:3/4}
+.sheet .why-copy .lede{margin-top:0}
+.sheet .hold{margin:clamp(8px,2vh,20px) 0}
+.sheet .hold-btn{width:108px;height:108px;font-size:.76rem}
+.sheet .gains{grid-template-columns:1fr 1fr;gap:10px}
+.sheet .gains li{padding:12px 14px;font-size:.88rem;line-height:1.45}
+.sheet summary{padding:clamp(12px,2.2vh,22px) 40px clamp(12px,2.2vh,22px) 0}
+.sheet .about-inner p{margin-top:0}
+
+@media (max-width:900px){
+  .home-inner{justify-content:center;padding:80px var(--pad) 100px;gap:18px}
+  .home-copy h1{font-size:clamp(2rem,9vw,2.8rem)}
+  .home-copy .sub{font-size:.98rem;margin-top:8px}
+  .ocards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(var(--pad) * -1);padding:4px var(--pad) 10px;scrollbar-width:none}
+  .ocards::-webkit-scrollbar{display:none}
+  .ocard{flex:0 0 80%;scroll-snap-align:center;min-height:clamp(220px,40svh,340px)}
+  .home-actions{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--pad) * -1);padding:0 var(--pad)}
+  .chip-btn{flex:none;padding:9px 14px;font-size:.82rem}
+  .app .oview h2{font-size:clamp(1.9rem,8.6vw,2.6rem)}
+  .app .oview .lede{font-size:.98rem}
+  .app .wsec .facts{gap:12px}
+  .sheet .why-art{display:none}
+  .sheet .gains{grid-template-columns:1fr}
+  .sheet .path-wrap{height:auto}
+  .round{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:14px;align-items:start}
+  .round .r-ico{grid-row:span 3;width:46px;height:46px;margin:0;font-size:1rem}
+  .round .r-ico svg{width:24px;height:24px}
+  .app .round-cards{gap:12px}
+  .app .r-chart{height:200px}
+  .ov-pager{padding-top:8px}
+}
+
+/* how it works: a clean four-step timeline inside the panel */
+.sheet .flight{display:none}
+.sheet .path-wrap{height:auto;min-height:0;margin-top:clamp(18px,4vh,40px)}
+.sheet .stops{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);height:auto}
+.sheet .stops .stop{position:relative;inset:auto;width:auto;padding:0;background:none;box-shadow:none}
+.sheet .stops::before,.sheet .stops::after{content:"";position:absolute;left:20px;right:20px;top:19px;height:2px;border-radius:2px;background:rgba(14,19,48,.12)}
+.sheet .stops::after{background:linear-gradient(90deg,var(--green-2),var(--spark));transform-origin:left;animation:growX 2.4s var(--ease-io) .3s both}
+@keyframes growX{from{transform:scaleX(0)}}
+.sheet .stop .num{position:relative;z-index:1;box-shadow:0 0 0 6px var(--paper)}
+.sheet .stop h3{font-size:clamp(1rem,1.5vw,1.2rem)}
+@media (max-width:900px){.sheet .stops{grid-template-columns:1fr;gap:22px}.sheet .stops::before,.sheet .stops::after{left:19px;right:auto;top:20px;bottom:20px;width:2px;height:auto;transform-origin:top}.sheet .stops::after{animation-name:growY}.sheet .stops .stop{padding-left:60px}.sheet .stop .num{position:absolute;left:0;top:0}}
+@keyframes growY{from{transform:scaleY(0)}}
+.sheet .stops::before,.sheet .stops::after{z-index:0}
+.sheet .stops .stop{z-index:1}
+@media (max-width:900px){.sheet .why-grid,.sheet .about-inner{grid-template-columns:minmax(0,1fr)}.app .pi-guide{width:58px;height:58px}.app .pi-guide .pi-bubble{bottom:64px;max-width:200px;font-size:.8rem}}
