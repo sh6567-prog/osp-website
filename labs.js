@@ -107,7 +107,7 @@ function fit(cv) {
 
   const off = document.createElement('canvas'), GW = 56, GH = 36; off.width = GW; off.height = GH;
   const octx = off.getContext('2d'), img = octx.createImageData(GW, GH);
-  const A = [61, 214, 245], B = [255, 181, 71], BG = [10, 15, 44];
+  const A = [120, 214, 150], B = [232, 163, 23], BG = [1, 51, 26];
   const toW = (x, w) => (x + 1) / 2 * w, toH = (y, h) => (1 - (y + 1) / 2) * h;
   let shownAcc = 0, pulse = [];
 
@@ -135,7 +135,7 @@ function fit(cv) {
       const x = toW(q.x, w), y = toH(q.y, h), r = 5.2 * d, c = q.c ? A : B;
       ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283);
       ctx.fillStyle = `rgb(${c})`; ctx.fill();
-      ctx.lineWidth = (ok ? 1.5 : 2.4) * d; ctx.strokeStyle = ok ? 'rgba(10,15,44,.85)' : '#fff'; ctx.stroke();
+      ctx.lineWidth = (ok ? 1.5 : 2.4) * d; ctx.strokeStyle = ok ? 'rgba(1,51,26,.85)' : '#fff'; ctx.stroke();
     }
     for (let i = pulse.length - 1; i >= 0; i--) {
       const u = pulse[i]; u.t += dt / 600; if (u.t > 1) { pulse.splice(i, 1); continue; }
@@ -212,7 +212,7 @@ function fit(cv) {
     });
     /* soft glow behind */
     const g0 = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.min(w, h) * .5);
-    g0.addColorStop(0, 'rgba(233,80,138,.22)'); g0.addColorStop(1, 'rgba(233,80,138,0)');
+    g0.addColorStop(0, 'rgba(232,163,23,.22)'); g0.addColorStop(1, 'rgba(232,163,23,0)');
     ctx.fillStyle = g0; ctx.fillRect(0, 0, w, h);
     const items = [];
     cur.b.forEach(b => items.push({ z: (P[b[0]].z + P[b[1]].z) / 2 - .01, bond: b }));

@@ -65,9 +65,9 @@ function fit(cv) {
   const cv = $('#orbitCanvas'); if (!cv) return;
   const ctx = cv.getContext('2d'), tip = $('#orbitTip');
   const P = [
-    ['Artificial Intelligence', '#3DD6F5', 1, '#world-ai'], ['Chemistry', '#E9508A', 1, '#world-chem'],
-    ['Mathematics', '#2EC4B6'], ['Physics', '#FFD34E'], ['Astronomy', '#8B7CF6'], ['Biology', '#4CC26B'],
-    ['Computer Science', '#39D98A'], ['Economics', '#E3B23C'], ['Logic', '#FF8A3D'], ['History', '#D9774B'], ['Philosophy', '#C48BB8']
+    ['Artificial Intelligence', '#E8A317', 1, '#world-ai'], ['Chemistry', '#2E9E5B', 1, '#world-chem'],
+    ['Mathematics', '#7CCB98'], ['Physics', '#FFD34E'], ['Astronomy', '#CFE3B8'], ['Biology', '#4CC26B'],
+    ['Computer Science', '#39D98A'], ['Economics', '#E3B23C'], ['Logic', '#F2C14E'], ['History', '#B37A00'], ['Philosophy', '#A8C99A']
   ].map((p, i) => ({ name: p[0], col: p[1], live: !!p[2], href: p[3], ring: 0.32 + (i % 4) * 0.17 + (i > 7 ? 0.08 : 0), ang: i * 2.39996, speed: 0.00006 + (i % 3) * 0.00002, size: p[2] ? 15 : 8 + (i % 3) * 2.5 }));
   let rot = 0.5, tilt = 1.12, vel = 0, drag = null, hover = null, screen = [];
   cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, r: rot }; cv.setPointerCapture(e.pointerId); tip.classList.add('gone'); });
@@ -90,7 +90,7 @@ function fit(cv) {
     for (const p of P) {
       ctx.beginPath();
       for (let k = 0; k <= 64; k++) { const q = proj(k / 64 * 6.283, p.ring); k ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); }
-      ctx.strokeStyle = p.live ? p.col + '55' : 'rgba(185,188,214,.12)'; ctx.lineWidth = (p.live ? 1.4 : 1) * d; ctx.stroke();
+      ctx.strokeStyle = p.live ? p.col + '55' : 'rgba(198,216,198,.12)'; ctx.lineWidth = (p.live ? 1.4 : 1) * d; ctx.stroke();
     }
     // planets sorted by depth, sun in the middle of the order
     screen = [];
@@ -99,7 +99,7 @@ function fit(cv) {
     items.sort((a, b) => a.q.z - b.q.z);
     for (const it of items) {
       if (it.sun) {
-        const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, 70 * d); g.addColorStop(0, 'rgba(255,181,71,.95)'); g.addColorStop(.35, 'rgba(255,181,71,.35)'); g.addColorStop(1, 'rgba(255,181,71,0)');
+        const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, 70 * d); g.addColorStop(0, 'rgba(232,163,23,.95)'); g.addColorStop(.35, 'rgba(232,163,23,.35)'); g.addColorStop(1, 'rgba(232,163,23,0)');
         ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, 70 * d, 0, 6.283); ctx.fill();
         ctx.fillStyle = '#1FA67A'; ctx.beginPath(); ctx.arc(cx, cy, 22 * d, 0, 6.283); ctx.fill();
         ctx.fillStyle = '#F4EFE4'; ctx.font = `700 ${11 * d}px Archivo, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('OSP', cx, cy + 1);
@@ -108,14 +108,14 @@ function fit(cv) {
       const { p, q } = it, depth = (q.z / R + 1) / 2, s = p.size * d * (0.75 + depth * 0.5);
       if (p.live) { const g = ctx.createRadialGradient(q.x, q.y, 0, q.x, q.y, s * 3.2); g.addColorStop(0, p.col + 'aa'); g.addColorStop(1, p.col + '00'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(q.x, q.y, s * 3.2, 0, 6.283); ctx.fill(); }
       const g2 = ctx.createRadialGradient(q.x - s * .35, q.y - s * .35, s * .1, q.x, q.y, s);
-      g2.addColorStop(0, p.live ? '#ffffff' : p.col + 'cc'); g2.addColorStop(.35, p.live ? p.col : p.col + '88'); g2.addColorStop(1, p.live ? p.col + 'cc' : '#1B2150');
+      g2.addColorStop(0, p.live ? '#ffffff' : p.col + 'cc'); g2.addColorStop(.35, p.live ? p.col : p.col + '88'); g2.addColorStop(1, p.live ? p.col + 'cc' : '#01331A');
       ctx.globalAlpha = p.live ? 1 : 0.55 + depth * 0.25;
       ctx.fillStyle = g2; ctx.beginPath(); ctx.arc(q.x, q.y, s, 0, 6.283); ctx.fill();
       ctx.globalAlpha = 1;
       if (hover === p) { ctx.strokeStyle = '#F4EFE4'; ctx.lineWidth = 2 * d; ctx.beginPath(); ctx.arc(q.x, q.y, s + 5 * d, 0, 6.283); ctx.stroke(); }
       const label = p.name + (p.live ? '' : ' · soon');
       ctx.font = `${p.live ? 600 : 500} ${(p.live ? 13 : 11) * d}px "Schibsted Grotesk", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-      ctx.fillStyle = p.live ? '#F4EFE4' : `rgba(185,188,214,${0.45 + depth * 0.4})`;
+      ctx.fillStyle = p.live ? '#F4EFE4' : `rgba(198,216,198,${0.45 + depth * 0.4})`;
       if (p.live || hover === p) ctx.fillText(label, q.x, q.y + s + 6 * d);
       screen.push({ p, x: q.x, y: q.y, r: s });
     }

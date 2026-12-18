@@ -38,10 +38,10 @@ const EXTRA = { blazer: ['Looking sharp. Now you are ready.', 22], idle: ['Keep 
   y2020: ['In 2020 it went online. Chemistry did not stop.', 19], y2025: ['Brazil 2025: forty countries! The biggest yet.', 20], y2026: ['Sixty editions. Pakistan could be in the next one.', 21] };
 
 /* ---------- build Pi ---------- */
-const SVG = `<svg class="pg-body" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="pgCore" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#FFD27A"/><stop offset="1" stop-color="#C9822A"/></radialGradient></defs>
-<polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="#1B2150" stroke="#FFB547" stroke-width="2.5"/><polygon points="50,4 90,27 50,40 10,27" fill="#2A3270"/><polygon points="10,27 50,40 30,72 10,73" fill="#222A62"/><polygon points="90,27 90,73 70,72 50,40" fill="#141A45"/><polygon points="50,40 70,72 30,72" fill="url(#pgCore)" opacity=".9"/><polygon points="30,72 70,72 50,96 10,73" fill="#1B2150"/><polygon points="70,72 90,73 50,96" fill="#10153A"/>
-<g stroke="#FFB547" stroke-width="1.2" fill="none" opacity=".85"><path d="M50 4 L50 40 L10 27 M50 40 L90 27 M50 40 L30 72 L10 73 M50 40 L70 72 L90 73 M30 72 L70 72 M30 72 L50 96 L70 72"/></g>
-<g class="pg-eye"><circle class="pg-white" cx="50" cy="52" r="13" fill="#F4EFE4"/><circle class="pg-pupil" cx="50" cy="52" r="6.5" fill="#0E1330"/><circle class="pg-glint" cx="47.5" cy="49.5" r="2" fill="#fff"/><path class="pg-happy" d="M38 55 Q50 41 62 55" fill="none" stroke="#F4EFE4" stroke-width="5" stroke-linecap="round"/><rect class="pg-lid" x="36" y="37" width="28" height="0" fill="#2A3270"/></g></svg>`;
+const SVG = `<svg class="pg-body" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="pgCore" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#F2C14E"/><stop offset="1" stop-color="#C9822A"/></radialGradient></defs>
+<polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="#01331A" stroke="#E8A317" stroke-width="2.5"/><polygon points="50,4 90,27 50,40 10,27" fill="#0B4A2A"/><polygon points="10,27 50,40 30,72 10,73" fill="#0B4A2A"/><polygon points="90,27 90,73 70,72 50,40" fill="#022B17"/><polygon points="50,40 70,72 30,72" fill="url(#pgCore)" opacity=".9"/><polygon points="30,72 70,72 50,96 10,73" fill="#01331A"/><polygon points="70,72 90,73 50,96" fill="#01291A"/>
+<g stroke="#E8A317" stroke-width="1.2" fill="none" opacity=".85"><path d="M50 4 L50 40 L10 27 M50 40 L90 27 M50 40 L30 72 L10 73 M50 40 L70 72 L90 73 M30 72 L70 72 M30 72 L50 96 L70 72"/></g>
+<g class="pg-eye"><circle class="pg-white" cx="50" cy="52" r="13" fill="#F4EFE4"/><circle class="pg-pupil" cx="50" cy="52" r="6.5" fill="#01331A"/><circle class="pg-glint" cx="47.5" cy="49.5" r="2" fill="#fff"/><path class="pg-happy" d="M38 55 Q50 41 62 55" fill="none" stroke="#F4EFE4" stroke-width="5" stroke-linecap="round"/><rect class="pg-lid" x="36" y="37" width="28" height="0" fill="#0B4A2A"/></g></svg>`;
 const rail = document.createElement('nav'); rail.className = 'pg-rail'; rail.setAttribute('aria-label', 'Page map');
 rail.innerHTML = `<div class="pg-line"><i></i></div>` + STOPS.filter(s => s.rail).map(s => `<a class="pg-dot" href="#${s.el.id}" data-for="${s.el.id}"><span>${s.label}</span></a>`).join('');
 const pi = document.createElement('div'); pi.className = 'pg'; pi.id = 'pi';
@@ -271,14 +271,14 @@ function drawFx(now) {
     const sx = px + SZ() * .1, sy = py + SZ() / 2, ex = b.last.right + 14, ey = b.last.top + b.last.height / 2;
     const cx = (sx + ex) / 2, cy = Math.min(sy, ey) - 90;
     const grow = Math.min(1, (now - arrow.t0) / 700);
-    sctx.save(); sctx.globalAlpha = a; sctx.lineWidth = 2.5; sctx.strokeStyle = '#FFB547'; sctx.shadowColor = 'rgba(255,181,71,.9)'; sctx.shadowBlur = 10;
+    sctx.save(); sctx.globalAlpha = a; sctx.lineWidth = 2.5; sctx.strokeStyle = '#E8A317'; sctx.shadowColor = 'rgba(232,163,23,.9)'; sctx.shadowBlur = 10;
     sctx.setLineDash([8, 8]); sctx.lineDashOffset = -now / 30;
     sctx.beginPath();
     const N = 40, pts = [];
     for (let i = 0; i <= N * grow; i++) { const t = i / N, x = (1 - t) * (1 - t) * sx + 2 * (1 - t) * t * cx + t * t * ex, y = (1 - t) * (1 - t) * sy + 2 * (1 - t) * t * cy + t * t * ey; pts.push([x, y]); i ? sctx.lineTo(x, y) : sctx.moveTo(x, y); }
     sctx.stroke(); sctx.setLineDash([]);
     if (grow >= 1 && pts.length > 2) { const [x2, y2] = pts[pts.length - 1], [x1, y1] = pts[pts.length - 3], an = Math.atan2(y2 - y1, x2 - x1);
-      sctx.fillStyle = '#FFB547'; sctx.beginPath(); sctx.moveTo(x2, y2); sctx.lineTo(x2 - 13 * Math.cos(an - .45), y2 - 13 * Math.sin(an - .45)); sctx.lineTo(x2 - 13 * Math.cos(an + .45), y2 - 13 * Math.sin(an + .45)); sctx.closePath(); sctx.fill(); }
+      sctx.fillStyle = '#E8A317'; sctx.beginPath(); sctx.moveTo(x2, y2); sctx.lineTo(x2 - 13 * Math.cos(an - .45), y2 - 13 * Math.sin(an - .45)); sctx.lineTo(x2 - 13 * Math.cos(an + .45), y2 - 13 * Math.sin(an + .45)); sctx.closePath(); sctx.fill(); }
     sctx.restore();
   }
 }
