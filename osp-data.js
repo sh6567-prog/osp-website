@@ -19,7 +19,7 @@ const BUILT_IN = [
 /* Built-in pages for the first two olympiads; any other olympiad gets the shared page template. */
 const HOME_SECTION = { ai: '#world-ai', chemistry: '#world-chem' };
 const onHome = () => !!document.getElementById('world-ai');
-const pageFor = o => (onHome() ? '' : 'index.html') + '#/o/' + encodeURIComponent(o.slug);
+const pageFor = o => (onHome() && HOME_SECTION[o.slug]) ? HOME_SECTION[o.slug].replace('#world-', '#enter-') : 'olympiad.html?o=' + encodeURIComponent(o.slug);
 
 let cache = null;
 function list() {
@@ -60,15 +60,17 @@ document.addEventListener('DOMContentLoaded', async () => {
   // facts in the two built-in sections
   items.forEach(o => {
     document.querySelectorAll(`[data-olympiad="${o.slug}"] [data-field]`).forEach(el => {
-      const v = o[el.dataset.field]; if (v) el.textContent = v;
+      const f = el.dataset.field, v = o[f]; if (!v) return;
+      const tbc = /^\s*\[|to be announced|tba/i.test(String(v));
+      el.textContent = tbc ? (f === 'osp_fee' ? 'Shown before you pay' : 'Coming soon') : v;
     });
   });
 
   // orbit legend
   const leg = document.getElementById('orbitLegend');
   if (leg) {
-    leg.innerHTML = items.map(o => `<a href="${esc(pageFor(o))}" class="leg" style="--c:${esc(o.color)}"><span></span>${esc(o.subject)} · ${o.status === 'open' ? 'open' : o.status === 'closed' ? 'closed' : 'coming soon'}</a>`).join('') +
-      `<span class="leg soon"><span></span>More subjects · coming soon</span>`;
+    leg.innerHTML = items.map(o => `<a href="${esc(pageFor(o))}" class="leg" style="--c:${esc(o.color)}"><span></span>${esc(o.subject)} · ${o.status === 'closed' ? 'registration closed' : 'coming to Pakistan'}</a>`).join('') +
+      `<span class="leg soon"><span></span>More olympiads · coming soon</span>`;
   }
 
   // mission board
