@@ -86,13 +86,18 @@ OSP.bySlug(slug).then(o => {
   if (o.status === 'closed') { $('#oRegister').textContent = 'Registration closed'; $('#oRegister').removeAttribute('href'); $('#oRegister').classList.add('disabled'); }
   if (o.official_url && /^https?:\/\//.test(o.official_url)) { $('#oOfficial').href = o.official_url; $('#oOfficial').hidden = false; }
   const stats = Array.isArray(o.stats) ? o.stats.slice(0, 4) : [];
-  $('#oStats').innerHTML = stats.map(s => `<div class="stat"><b class="display">${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join('');
+  const num = v => { const m = String(v).match(/^(\d+)(\D{0,3})$/); return m ? ` data-count="${m[1]}" data-suffix="${esc(m[2])}"` : ''; };
+  $('#oStats').innerHTML = stats.map(s => `<div class="stat rv"><b class="display"${num(s.value)}>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join('');
   requestAnimationFrame(() => $('#oStats').classList.add('lit'));
-  if (R.more) { $('#oMore').innerHTML = R.more; const c = $('#oChart'); if (c) chart(c); }
+  if (R.more) { $('#oMore').innerHTML = R.more.replace(/<li>/g, '<li class="rv">').replace(/<article>/g, '<article class="rv">'); const c = $('#oChart'); if (c) chart(c); }
   else {
     const steps = Array.isArray(o.steps) ? o.steps : [];
     if (steps.length) $('#oMore').innerHTML = `<section class="o-sec"><p class="kicker mono">How it works</p><h2 class="display">From selection to medals</h2><ol class="o-journey">${steps.map((s, i) => `<li><span class="o-n">${i + 1}</span><p class="o-when">${esc(s.date)}</p><h3>${esc(s.title)}</h3><p>${esc(s.body)}</p></li>`).join('')}</ol></section>`;
   }
   $('#oSource').textContent = o.source_note || '';
+  const fx = $('#oFx'); fx.dataset.fx = o.slug === 'chemistry' ? 'hex' : 'net';
+  const hex = String(o.color || '#1FA67A').replace('#', ''); fx.dataset.col = [0, 2, 4].map(i => parseInt(hex.slice(i, i + 2), 16) || 0).join(',');
+  fx.dataset.alpha = '.6';
+  const start = () => window.OSPfx && OSPfx.all(); if (window.OSPfx) start(); else addEventListener('load', start);
 });
 })();

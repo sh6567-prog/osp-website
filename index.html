@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="home.css">
 </head>
 <body class="home-scroll in-intro">
-<script>try{if(localStorage.getItem("osp-intro")==="1"||matchMedia("(prefers-reduced-motion: reduce)").matches)document.body.classList.remove("in-intro"),document.body.classList.add("film-done")}catch(e){}</script>
+<script>try{if(location.hash||matchMedia("(prefers-reduced-motion: reduce)").matches)document.body.classList.remove("in-intro"),document.body.classList.add("film-done")}catch(e){}</script>
 <a class="skip" href="#main">Skip to content</a>
 <div class="pi-guide" id="pi">
   <div class="pi-bubble" id="piSay" aria-hidden="true">Hi! I am Pi, your guide.</div>
@@ -98,6 +98,12 @@
     </div>
     <div class="rv">
       <p class="h-big">The Olympiad Society of Pakistan helps school students find, prepare for and take part in international academic olympiads. We handle the information, registration and guidance, so students can focus on the problems.</p>
+      <div class="h-stats">
+        <div><b data-count="2">2</b><span>olympiads coming to Pakistan</span></div>
+        <div><b data-count="128">128</b><span>students at the first APOAI</span></div>
+        <div><b data-count="161">161</b><span>students at Mendeleev 2026</span></div>
+        <div><b data-count="6" data-suffix="h">6h</b><span>AI contest day</span></div>
+      </div>
       <p class="h-note">OSP is an independent organisation. We are working to bring these olympiads to Pakistan, and we are not yet an official partner of either one. We will announce a partnership only once it is formally agreed.</p>
     </div>
   </div>
@@ -105,6 +111,7 @@
 
 <!-- 3. OLYMPIADS -->
 <section class="h-sec" id="olympiads" aria-labelledby="oly-h">
+  <canvas class="h-fx" data-fx="net" data-col="31,166,122" data-alpha=".55" aria-hidden="true"></canvas>
   <div class="h-wrap">
     <div class="h-head rv">
       <p class="h-kick">Olympiads</p>
@@ -129,6 +136,7 @@
 
 <!-- 5. HOW IT WORKS -->
 <section class="h-sec" id="how" aria-labelledby="how-h">
+  <canvas class="h-fx" data-fx="hex" data-col="233,80,138" data-alpha=".45" aria-hidden="true"></canvas>
   <div class="h-wrap">
     <div class="h-head rv">
       <p class="h-kick">How it works</p>
@@ -249,6 +257,7 @@
 <script src="osp-data.js"></script>
 <script src="pi.js"></script>
 <script src="home.js"></script>
+<script src="fx.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

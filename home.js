@@ -36,7 +36,7 @@ film.addEventListener('ended', done);
 film.addEventListener('playing', () => body.classList.add('film-playing'));
 skip.addEventListener('click', done);
 $('#replayFilm').addEventListener('click', () => { scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }); setTimeout(play, RM ? 0 : 500); });
-if (!body.classList.contains('film-done') && !location.hash) play(); else done();
+if (!RM && !location.hash) play(); else done();
 // scrolling past the hero ends the film
 addEventListener('scroll', () => { if (scrollY > innerHeight * 0.6) done(); }, { passive: true });
 
@@ -70,7 +70,7 @@ const tbc = v => !v || /\[|to be announced|tba/i.test(v);
 document.addEventListener('osp:olympiads', e => {
   const items = e.detail || [];
   $('#hCards').innerHTML = items.map((o, i) => `
-    <a class="h-card rv" role="listitem" href="olympiad.html?o=${encodeURIComponent(o.slug)}" style="--c:${esc(o.color || '#FFB547')}">
+    <a class="h-card rv" role="listitem" data-door="${esc(o.slug)}" href="olympiad.html?o=${encodeURIComponent(o.slug)}" style="--c:${esc(o.color || '#FFB547')}">
       <span class="h-card-img"><img src="${esc(IMG[o.slug] || 'assets/doors.jpg')}" alt="" loading="lazy" width="1920" height="1080"></span>
       <span class="h-card-body">
         <span class="h-badge">${esc(o.status === 'closed' ? 'Registration closed' : 'Coming to Pakistan')}</span>
@@ -88,5 +88,6 @@ document.addEventListener('osp:olympiads', e => {
   if (items.some(o => o.slug === 'ai')) rows.splice(0, 0, { when: 'March 2027', what: 'APOAI national teams are named', note: 'Selection', c: '#3DD6F5' });
   $('#hDates').innerHTML = rows.map(r => `<li style="--c:${esc(r.c || '#FFB547')}"><span class="h-when">${esc(r.when)}</span><span class="h-what">${esc(r.what)}</span><span class="h-tag">${esc(r.note)}</span></li>`).join('');
   watch($('#olympiads'));
+  window.OSPfx && OSPfx.all($('#olympiads'));
 });
 })();

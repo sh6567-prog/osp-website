@@ -168,3 +168,107 @@ body:not(.in-intro) .pi-guide,body:not(.in-intro) .pi-trail{display:none!importa
 .h-skip{right:auto;left:var(--pad)}
 .h-timeline li{grid-template-columns:220px minmax(0,1fr) auto}
 @media (max-width:760px){.h-timeline li{grid-template-columns:minmax(0,1fr)}}
+
+/* ================= bright palette: warm white, green and gold ================= */
+body.home-scroll{background:#FBF8F1;color:#1B2340;--line:rgba(15,58,44,.12)}
+.h-sec{color:#1B2340}
+.h-sec:nth-of-type(even){background:#EEF6F0}
+.h-sec h2{color:#0F2E25}
+.h-kick{color:#0F8A60}
+.h-sub,.h-big,.h-callout{color:#3D4566}
+.ph{color:#B26A00}
+.h-note{background:#E3F3EA;border-left-color:#1FA67A;color:#2F3A5A}
+/* cards */
+.h-card{background:#fff;color:#1B2340;border:1px solid var(--line);box-shadow:0 18px 40px -28px rgba(15,46,37,.35)}
+.h-card-name{color:#0F2E25}
+.h-card-one{color:#4A5272}
+.h-card-sub{color:color-mix(in srgb,var(--c) 75%,#0F2E25)}
+.h-card-go{color:color-mix(in srgb,var(--c) 70%,#0F2E25)}
+.h-badge{background:color-mix(in srgb,var(--c) 14%,#fff);color:color-mix(in srgb,var(--c) 60%,#0F2E25);border-color:color-mix(in srgb,var(--c) 35%,#fff)}
+.h-card.soon{background:#F4F1E8;border-color:rgba(15,46,37,.2)}
+.h-card.soon .h-card-name{color:#4A5272}
+/* dates */
+.h-timeline li{background:#fff;border:1px solid var(--line);border-left:4px solid var(--c);box-shadow:0 10px 26px -22px rgba(15,46,37,.4)}
+.h-when{color:#0F2E25}.h-what{color:#2F3A5A}.h-tag{color:#6A7192}
+.h-callout a{color:#0F8A60;font-weight:600}
+/* steps, gains, panels */
+.h-steps li,.h-panel{background:#fff;border:1px solid var(--line);box-shadow:0 14px 34px -28px rgba(15,46,37,.4)}
+.h-steps h3,.h-panel h3{color:#0F2E25}
+.h-steps p,.h-panel li{color:#4A5272}
+.h-panel b,.h-gains b{color:#0F2E25}
+.h-num{background:#1FA67A;color:#fff}
+.h-gains li{background:#fff;border:1px solid rgba(31,166,122,.35);color:#4A5272}
+.h-urdu{border-top-color:var(--line);color:#2F3A5A}
+/* faq */
+.h-faq-list details{border-bottom-color:var(--line)}
+.h-faq-list summary{color:#0F2E25}
+.h-faq-list summary::after{color:#1FA67A}
+.h-faq-list details p{color:#4A5272}
+/* final call: green with gold button */
+.h-cta{background:linear-gradient(135deg,#0F6B47,#1FA67A)!important;color:#fff}
+.h-cta h2{color:#fff}.h-cta .h-sub{color:#E3F3EA}
+/* footer */
+.h-foot{background:#0F3A2C;border-top:0}
+.h-foot p{color:#CFE6DA}
+.h-foot .ph{color:#FFD58A}
+.h-foot-bottom{border-top-color:rgba(255,255,255,.12)}
+.h-foot-bottom a,.h-foot-bottom button{color:#E3F3EA}
+/* menu: see-through over the film, white once you scroll */
+.h-nav.solid{background:rgba(251,248,241,.94);box-shadow:0 1px 0 var(--line)}
+.h-nav.solid .brand,.h-nav.solid .brand-text,.h-nav.solid .h-links a{color:#0F2E25}
+.h-nav.solid .brand-mark{color:#0F2E25}
+.h-nav.solid .h-links a:hover,.h-nav.solid .h-links a[aria-current="true"]{color:#0F8A60}
+.h-nav.solid .h-menu{background:#fff;border-color:var(--line)}
+.h-nav.solid .h-menu span{background:#0F2E25}
+@media (max-width:980px){
+  .h-nav nav,.h-nav.open{background:#FBF8F1}
+  .h-nav.open .brand,.h-nav.open .brand-text,.h-links a{color:#0F2E25}
+  .h-links a{border-bottom-color:var(--line)}
+  .h-nav.open .h-menu span{background:#0F2E25}
+}
+/* hero: lighter, warmer veil and gentle motion once the film settles */
+.h-hero-scrim{background:linear-gradient(180deg,rgba(8,20,30,.25) 0%,rgba(8,20,30,.05) 35%,rgba(8,20,30,.6) 75%,rgba(8,20,30,.78) 100%),linear-gradient(90deg,rgba(8,20,30,.55),transparent 65%)}
+.h-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(180deg,transparent,#FBF8F1);z-index:1;pointer-events:none}
+body.film-done .h-hero-film,body.film-done .h-hero-still{animation:heroDrift 26s ease-in-out infinite alternate}
+@keyframes heroDrift{from{transform:scale(1)}to{transform:scale(1.07) translate(-1%,-1%)}}
+.h-hero-copy::before{content:"";position:absolute;inset:auto auto -40px -60px;width:520px;height:520px;border-radius:50%;background:radial-gradient(rgba(255,181,71,.22),transparent 65%);z-index:-1;pointer-events:none}
+.h-down{z-index:3}
+@media (prefers-reduced-motion:reduce){body.film-done .h-hero-film,body.film-done .h-hero-still{animation:none}}
+
+/* ================= normal type sizes ================= */
+body.home-scroll{font-size:16px}
+.h-hero h1{font-size:clamp(2rem,4.2vw,3.4rem);max-width:19ch}
+.h-lede{font-size:clamp(1rem,1.2vw,1.12rem)}
+.h-sec h2{font-size:clamp(1.6rem,2.8vw,2.3rem)}
+.h-big{font-size:clamp(1.02rem,1.3vw,1.15rem)}
+.h-sub{font-size:1rem}
+.h-card-name{font-size:1.12rem}
+.h-steps h3,.h-panel h3{font-size:1.05rem}
+.h-faq-list summary{font-size:1rem}
+.h-cta h2{font-size:clamp(1.5rem,2.6vw,2.1rem)}
+.h-sec{padding:clamp(56px,9vh,96px) 0}
+.h-kick{font-size:.76rem}
+.h-links a{font-size:.9rem}
+
+/* ================= motion ================= */
+.h-sec{overflow:hidden}
+.h-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.h-sec>.h-wrap{position:relative;z-index:1}
+.h-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.h-stats div{padding:14px 14px 12px;border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:0 12px 30px -26px rgba(15,46,37,.45)}
+.h-stats b{display:block;font:800 1.7rem/1 var(--display);font-stretch:115%;color:#0F8A60}
+.h-stats span{display:block;margin-top:6px;font-size:.84rem;color:#4A5272;line-height:1.35}
+@media (max-width:760px){.h-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* door fly-through */
+.door-fly{position:fixed;z-index:80;inset:0;background:#081420;clip-path:inset(var(--t) var(--r) var(--b) var(--l) round 22px);transition:clip-path .65s cubic-bezier(.7,0,.2,1)}
+.door-fly.open{clip-path:inset(0 0 0 0 round 0)}
+.door-fly img,.door-fly video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.door-fly video{opacity:0;transition:opacity .3s}
+.door-fly.playing video{opacity:1}
+.door-fly.zoom img{transform:scale(1.5);transition:transform 1.3s cubic-bezier(.6,0,.4,1)}
+.door-fly.out{opacity:0;transition:opacity .25s}
+.door-skip{position:absolute;right:24px;bottom:24px;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(8,20,30,.5);color:#fff;font:600 .9rem var(--body);cursor:pointer}
+.h-hero,.h-hero h1{color:#fff}
+.h-hero h1{text-shadow:0 2px 18px rgba(8,20,30,.45)}
+.h-nav:not(.solid) .brand,.h-nav:not(.solid) .brand-text,.h-nav:not(.solid) .brand-mark{color:#fff}
+@media (min-width:981px){.h-nav:not(.solid) .h-links a{color:#fff}}
