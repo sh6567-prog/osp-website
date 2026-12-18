@@ -458,3 +458,13 @@ h1,h2,h3,h4,.display,.sec-title,.door-title{font-family:var(--display);font-weig
 .orbit-stage{border-radius:36px}
 .sec-title::after{background:linear-gradient(90deg,var(--leaf),var(--sky-edge))}
 .final{background:linear-gradient(170deg,#FFF4D9 0%,var(--cream) 100%)}
+
+/* ================= colours 5: sunny cream and Pakistan green ================= */
+:root{--cream:#FFFAEB;--mint:#FFF1C9;--leaf:#01612E;--sky-edge:#2B9BD6;--sun:#E8A317;--forest:#01331A}
+.nav.solid{background:rgba(255,250,235,.95)}
+@media (max-width:900px){.nav{background:rgba(255,250,235,.95)}}
+.why{background:linear-gradient(160deg,#01331A 0%,#024A26 100%)}
+.orbit-stage{background:radial-gradient(circle at 50% 50%,#0B4A2A 0%,#01331A 70%)}
+.env-glow{background:radial-gradient(60% 50% at 85% 10%,rgba(232,163,23,.12),transparent 70%),radial-gradient(50% 40% at 10% 90%,rgba(1,97,46,.07),transparent 70%)}
+.btn-spark{box-shadow:0 10px 24px -12px rgba(1,97,46,.6)}
+.final{background:linear-gradient(170deg,#FFE9A8 0%,var(--cream) 100%)}

@@ -231,10 +231,11 @@ body.subpage{background:#FBF8F1;color:#1B2340}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.o-art img{animation:none}}
 
 /* ================= style C: friendly and bright ================= */
-body.subpage{background:#EEF6FC;color:#123047}
+body.subpage{background:#FFFAEB;color:#01331A}
 .subpage h1,.subpage h2,.subpage h3,.subpage .display{font-family:var(--display);font-weight:900;font-stretch:100%!important;letter-spacing:-.01em}
-.opage .stat,.o-journey li,.o-rounds article{border:0;border-left:7px solid var(--w,#0F8A60);border-radius:32px}
+.opage .stat,.o-journey li,.o-rounds article{border:0;border-left:7px solid var(--w,#01612E);border-radius:32px}
 .o-chart,.reg,.card{border-radius:32px}
-.oly-card{background:#F5FAFE;border-radius:28px}
+.oly-card{background:#FFFCF2;border-radius:28px}
 .subpage input,.subpage select,.subpage textarea{border-radius:16px}
-.subpage .btn-spark{background:#0F8A60;color:#fff;box-shadow:0 10px 24px -12px rgba(15,138,96,.6)}
+.subpage .btn-spark{background:#01612E;color:#fff;box-shadow:0 10px 24px -12px rgba(1,97,46,.6)}
+.subpage .foot{background:#01331A}
