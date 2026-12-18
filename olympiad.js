@@ -71,7 +71,18 @@ OSP.bySlug(slug).then(o => {
     return;
   }
   const R = RICH[o.slug] || {};
-  document.title = `${o.subject} Olympiad · Olympiad Society of Pakistan`;
+  document.title = `${o.name} · Olympiad Society of Pakistan`;
+  /* each olympiad gets its own search description and canonical address */
+  const desc = (R.summary || o.summary || '').slice(0, 300);
+  const setMeta = (sel, attr, v) => { const m = document.querySelector(sel); if (m && v) m.setAttribute(attr, v); };
+  const url = 'https://www.olympiadsocietyofpakistan.com/olympiad.html?o=' + encodeURIComponent(o.slug);
+  setMeta('meta[name="description"]', 'content', desc);
+  setMeta('meta[property="og:description"]', 'content', desc);
+  setMeta('meta[name="twitter:description"]', 'content', desc);
+  setMeta('meta[property="og:title"]', 'content', document.title);
+  setMeta('meta[name="twitter:title"]', 'content', document.title);
+  setMeta('link[rel="canonical"]', 'href', url);
+  setMeta('meta[property="og:url"]', 'content', url);
   document.documentElement.style.setProperty('--w', o.color);
   $('#opage').style.setProperty('--w', o.color);
   $('#oTag').textContent = `${o.short_name ? o.short_name + ' · ' : ''}${o.subject}`;
