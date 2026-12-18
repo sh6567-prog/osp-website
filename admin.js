@@ -30,7 +30,7 @@ async function start() {
   const { data: me } = await db.from('admins').select('user_id').eq('user_id', user.id).maybeSingle();
   if (!me) { flash($('#admLoginMsg'), 'This account is signed in but is not on the admin list yet. Ask the project owner to add you.', true); await db.auth.signOut(); return; }
   login.hidden = true; app.hidden = false; $('#admUser').hidden = false; $('#admEmail').textContent = user.email;
-  await Promise.all([loadOlys(), loadRegs()]);
+  await Promise.all([loadOlys(), loadRegs(), loadAlert()]);
 }
 if (db) db.auth.getSession().then(({ data }) => { if (data.session) start(); });
 
@@ -139,6 +139,22 @@ function drawRegs() {
   </tr>`).join('');
 }
 $('#rFilter').addEventListener('change', drawRegs);
+
+/* where the email alert for each new registration goes (site_settings.alert_to) */
+async function loadAlert() {
+  const { data, error } = await db.from('site_settings').select('value').eq('key', 'alert_to').maybeSingle();
+  if (error || !data) return;                 // alerts not set up in the database yet: keep the field hidden
+  $('#alertTo').value = data.value || '';
+  $('#alertForm').hidden = false;
+}
+$('#alertForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const v = $('#alertTo').value.split(',').map(x => x.trim()).filter(Boolean);
+  const msg = $('#alertMsg');
+  if (v.some(x => !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x))) { msg.textContent = 'Check the email address.'; return; }
+  const { error } = await db.from('site_settings').update({ value: v.join(', ') }).eq('key', 'alert_to');
+  msg.textContent = error ? 'Could not save. Try again.' : (v.length ? 'Saved. New registrations will be emailed there.' : 'Saved. Email alerts are off.');
+});
 $('#rtable').addEventListener('change', async e => {
   const s = e.target.closest('[data-reg]'); if (!s) return;
   const { error } = await db.from('registrations').update({ status: s.value }).eq('id', s.dataset.reg);

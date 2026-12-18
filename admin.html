@@ -131,6 +131,11 @@
         <label class="inline"><span class="mono">Olympiad</span><select id="rFilter"><option value="">All</option></select></label>
         <button class="btn btn-line light" id="rExport" type="button">Download CSV</button>
       </div>
+      <form class="panel-bar alert-bar" id="alertForm" hidden novalidate>
+        <label class="inline"><span class="mono">Email each new registration to</span><input id="alertTo" type="text" inputmode="email" placeholder="name@example.com" style="min-width:260px"></label>
+        <button class="btn btn-line light" type="submit">Save</button>
+        <span class="hint" id="alertMsg" role="status" aria-live="polite"></span>
+      </form>
       <div class="rtable-wrap"><table class="rtable" id="rtable">
         <thead><tr><th>Date</th><th>Student</th><th>Contact</th><th>Grade · school</th><th>Olympiads</th><th>Parent</th><th>Status</th></tr></thead>
         <tbody></tbody>
