@@ -14,6 +14,7 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 /* ---------- the script: one line per stop, in page order. v = recorded voice clip number ---------- */
 const STOPS = [
   { id: 'top', label: 'Welcome', t: 'Welcome! I am Pi, your guide to the world of olympiads.', v: 33, rail: 1 },
+  { id: 'purpose', label: 'What OSP does', t: 'Here is the whole idea in three steps. Register your interest, and we take it from there.', rail: 1 },
   { id: 'worlds', label: 'Olympiads', t: 'Two olympiads are coming to Pakistan. Tap a glowing planet, or drag to spin.', rail: 1 },
   { id: 'enter-ai', label: 'AI door', t: 'Through the blue door. Hold on!', v: 4 },
   { id: 'world-ai', label: 'AI Olympiad', t: 'The first Asia-Pacific AI Olympiad had 128 contestants. Pakistan wants in.', v: 7, rail: 1 },
@@ -77,18 +78,35 @@ pi.classList.toggle('voice-on', voiceOn);
 document.addEventListener('visibilitychange', () => { if (document.hidden && clip) clip.pause(); });
 
 /* ---------- where can the bubble go without covering text? ---------- */
-const TEXTY = 'p,h1,h2,h3,h4,li,dt,dd,summary,label,a,button,input,select,textarea,figcaption,blockquote,td,th,.stat,.r-now,.j-stop,.round,.p-panel,.lab-board,.board-table,canvas#orbitCanvas';
+/* Blocks of words (headings, paragraphs, list items) count only where their letters actually are,
+   so Pi can sit in the empty space after a short heading. Widgets (cards, buttons, boards) count as a whole. */
+const WORDS = 'p,h1,h2,h3,h4,li,dt,dd,summary,label,figcaption,blockquote,td,th';
+const BOXES = '.about-stats li,.lab-read,.facts div,.mol-info,a,button,input,select,textarea,.stat,.r-now,.j-stop,.round,.p-panel,.lab-board,.board-table,.purpose-steps li,.wbar,canvas#orbitCanvas';
+const lineCache = new Map();
+function lines(el) {
+  const k = el; const c = lineCache.get(k); const now = performance.now();
+  if (c && now - c.t < 120) return c.r;
+  const rg = document.createRange(); rg.selectNodeContents(el);
+  const r = [...rg.getClientRects()].filter(q => q.width > 1 && q.height > 1);
+  lineCache.set(k, { t: now, r }); if (lineCache.size > 200) lineCache.clear();
+  return r;
+}
 function clearAt(x, y, w, h) {
   if (x < 6 || y < 70 || x + w > innerWidth - 6 || y + h > innerHeight - 6) return false;
-  for (let i = 0; i <= 4; i++) for (let j = 0; j <= 2; j++) {
-    const px = x + w * i / 4, py = y + h * j / 2;
-    for (const el of document.elementsFromPoint(px, py)) {
+  const seen = new Set();
+  for (let i = 0; i <= 8; i++) for (let j = 0; j <= 4; j++) {
+    const sx = x + w * i / 8, sy = y + h * j / 4;
+    for (const el of document.elementsFromPoint(sx, sy)) {
       if (el === bubble || bubble.contains(el) || pi.contains(el) || rail.contains(el) || el === spark) continue;
-      if (el.closest(TEXTY)) return false;
+      if (el.closest(BOXES)) return false;
+      const wd = el.closest(WORDS);
+      if (wd) { seen.add(wd); continue; }
       if (el.closest('.door-stage,.stage')) break;               // film and doors are pictures: fine to talk over
       if (el.matches('section,main,body,html,.wsec-bg,.wsec-fx,.env,.env-stars')) break;
     }
   }
+  /* words count where their letters are, with a little breathing room */
+  for (const wd of seen) for (const q of lines(wd)) if (q.right + 10 > x && q.left - 10 < x + w && q.bottom + 8 > y && q.top - 8 < y + h) return false;
   return true;
 }
 
@@ -96,7 +114,10 @@ function clearAt(x, y, w, h) {
 let hideT = null, typeT = null, cur = -1, said = new Set(), lastSay = 0, pending = null;
 function place() {
   const r = pi.getBoundingClientRect(), w = bubble.offsetWidth, h = bubble.offsetHeight;
-  const tries = WIDE.matches
+  const out = pi.classList.contains('out');
+  const tries = out
+    ? [[r.right + 14, r.top + r.height / 2 - h / 2], [r.left - w - 14, r.top + r.height / 2 - h / 2], [r.left, r.bottom + 12], [r.right - w, r.bottom + 12], [r.left, r.top - h - 12], [r.right - w, r.top - h - 12]]
+    : WIDE.matches
     ? [[r.left - w - 14, r.top + r.height / 2 - h / 2], [r.left - w - 14, r.top - h + 10], [r.left - w - 14, r.bottom - 10], [r.left - w - 14, r.top - h - 60], [r.left - w - 14, r.bottom + 50]]
     : [[innerWidth - w - 12, r.top - h - 12], [12, r.top - h - 12]];
   for (const [x, y] of tries) if (clearAt(x, y, w, h)) { bubble.style.transform = `translate3d(${Math.round(x)}px,${Math.round(y)}px,0)`; bubble.classList.toggle('below', y > r.top); return true; }
@@ -117,12 +138,12 @@ function say(text, o = {}) {
   if (o.force && !place()) bubble.style.transform = WIDE.matches ? `translate3d(${Math.round(innerWidth - bubble.offsetWidth - 110)}px,${Math.round(innerHeight - bubble.offsetHeight - 120)}px,0)` : `translate3d(12px,${Math.round(pi.getBoundingClientRect().top - bubble.offsetHeight - 12)}px,0)`;
   pi.classList.remove('has-msg');
   if (!RM.matches) { let i = 0; textEl.textContent = ''; typeT = setInterval(() => { i++; textEl.textContent = text.slice(0, i); if (i >= text.length) clearInterval(typeT); }, 20); }
-  bubble.classList.add('on'); pi.classList.add('talk');
+  bubble.classList.add('on'); pi.classList.add('talk'); kick();
   if (o.mood) mood(o.mood);
   play(o.v);
   hideT = setTimeout(hide, (o.next ? 6500 : 3800) + text.length * 30);
 }
-function hide() { bubble.classList.remove('on'); pi.classList.remove('talk'); }
+function hide() { bubble.classList.remove('on'); pi.classList.remove('talk'); kick(); }
 $('.pg-x', bubble).addEventListener('click', hide);
 let moodT = null;
 function mood(m) { pi.classList.remove('m-happy', 'm-wow', 'm-spin'); void pi.offsetWidth; pi.classList.add('m-' + m); clearTimeout(moodT); moodT = setTimeout(() => pi.classList.remove('m-happy', 'm-wow', 'm-spin'), 2200); }
@@ -130,13 +151,16 @@ function go(s) { hide(); mood('spin'); play(EXTRA.here[1]); const y = s.el.getBo
 
 /* tap Pi: hear the tip for where you are, with a button to the next stop */
 $('.pg-hit', pi).addEventListener('click', () => {
+  awakeUntil = performance.now() + 6000; kick();
+  burst(px + SZ() / 2, py + SZ() / 2, 22); mood('spin');
   if (pending && pi.classList.contains('has-msg')) { const [t, o] = pending; say(t, { ...o, force: true }); return; }
   const s = STOPS[Math.max(0, cur)], nx = STOPS.slice(Math.max(0, cur) + 1).find(x => x.rail) || null;
   say(s.t, { v: s.v, next: nx, force: true, mood: 'happy' });
 });
 
-/* ---------- riding the rail ---------- */
-let y = 0, ty = 0, raf = null, lastY = 0, film = !$('#stage') ? false : !$('#stage').classList.contains('film-done');
+/* ---------- flight: Pi rides the rail, and flies out to land beside each section's heading ---------- */
+let px = -300, py = -300, vx = 0, vy = 0, raf = null, film = !$('#stage') ? false : !$('#stage').classList.contains('film-done');
+let awakeUntil = 0, exc = null, back = null, arrow = null, fcount = 0, lastT = 0;
 const SZ = () => pi.offsetWidth || 64;
 function railBox() { const top = 96, bot = innerHeight - 70; return { top, bot, h: bot - top }; }
 function progress() { const max = Math.max(1, document.documentElement.scrollHeight - innerHeight); return clamp(scrollY / max, 0, 1); }
@@ -144,35 +168,118 @@ function layoutDots() {
   const { top, h } = railBox(), max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
   dotsEls.forEach(d => { const el = document.getElementById(d.dataset.for); const p = clamp((el.getBoundingClientRect().top + scrollY - innerHeight * .35) / max, 0, 1); d.style.top = (top + p * h) + 'px'; d.dataset.p = p; });
 }
+function railSpot() {
+  const p = progress(), { top, h } = railBox(), s = SZ();
+  /* on a phone Pi peeks in from the edge so it does not sit on words, and slides out when it has something to say */
+  const peek = !pi.classList.contains('talk') && performance.now() > awakeUntil;
+  return WIDE.matches ? { x: innerWidth - s - 22, y: top + p * h - s / 2 } : { x: peek ? innerWidth - s * 0.42 : innerWidth - s - 12, y: innerHeight - s - 18 };
+}
+/* a free spot just after the last line of a heading, or just under it; never on text, never under the rail */
+function textBox(el) {
+  const rg = document.createRange(); rg.selectNodeContents(el);
+  const rs = [...rg.getClientRects()].filter(r => r.width > 2 && r.height > 2);
+  if (!rs.length) return null;
+  const last = rs.reduce((a, b) => (b.bottom > a.bottom + 4 || (Math.abs(b.bottom - a.bottom) < 4 && b.right > a.right)) ? b : a);
+  const top = Math.min(...rs.map(r => r.top)), bottom = Math.max(...rs.map(r => r.bottom)), left = Math.min(...rs.map(r => r.left)), right = Math.max(...rs.map(r => r.right));
+  return { last, top, bottom, left, right };
+}
+function spotBeside(el) {
+  const b = textBox(el); if (!b) return null;
+  const s = SZ(), lim = innerWidth - (WIDE.matches ? 120 : 12) - s;
+  const tries = [[b.last.right + 26, b.last.top + b.last.height / 2 - s / 2], [b.right + 26, b.top + (b.bottom - b.top) / 2 - s / 2], [b.left, b.bottom + 22]];
+  for (const [x, y] of tries) if (x <= lim && y > 80 && y + s < innerHeight - 20 && clearAt(x - 8, y - 8, s + 16, s + 16)) return { x, y };
+  return null;
+}
+function headingOf(s) { return s.id === 'top' ? s.el.querySelector('h1') : s.el.querySelector('.door-title,h1,h2,h3'); }
+/* fly to a heading, stay with it while it is on screen, then glide back to the rail */
+function excursion(s, line) {
+  const h = headingOf(s);
+  if (!h || RM.matches) { if (line) say(line.t, line.o); return; }
+  const t0 = performance.now();
+  const first = spotBeside(h);
+  if (first) {
+    exc = { h, t0, until: t0 + 8000, said: false, line, pos: first };
+    pi.classList.add('out'); burst(px + SZ() / 2, py + SZ() / 2, 14);
+  } else {
+    /* no room beside it: point at it from the rail with a glowing arrow instead */
+    const b = textBox(h); if (b) arrow = { el: h, t0, until: t0 + 5200 };
+    if (line) say(line.t, line.o);
+  }
+}
+function endExcursion() { if (!exc) return; exc = null; pi.classList.remove('out'); back = { y: py }; }
+
 const parts = [];
-function frame() {
+function burst(x, y, n, col) { if (RM.matches) return; for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, sp = 1 + Math.random() * 3; parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, c: col || (Math.random() < .5 ? '255,181,71' : (Math.random() < .5 ? '61,214,245' : '255,122,176')), r: 1.5 + Math.random() * 2.5 }); } kick(); }
+function frame(now) {
   raf = null;
-  const p = progress(), { top, h } = railBox();
-  ty = WIDE.matches ? top + p * h - SZ() / 2 : innerHeight - SZ() - 18;
-  const k = RM.matches ? 1 : 0.14;
-  y += (ty - y) * k; if (Math.abs(ty - y) < .4) y = ty;
-  const x = WIDE.matches ? innerWidth - SZ() - 22 : innerWidth - SZ() - 14;
-  const vel = y - lastY; lastY = y;
-  pi.style.transform = `translate3d(${x}px,${y.toFixed(1)}px,0) rotate(${clamp(vel * 1.6, -18, 18).toFixed(1)}deg)`;
+  const dt = Math.min(40, now - (lastT || now)) / 16.67; lastT = now; fcount++;
+  const s = SZ(), p = progress();
+  let tgt = railSpot();
+  if (back && !exc) { if (Math.abs(px - tgt.x) > 24 && WIDE.matches) tgt = { x: tgt.x, y: clamp(back.y, 70, innerHeight - s - 10) }; else back = null; }   /* home the same way: sideways first */
+  if (exc) {
+    const r = exc.h.getBoundingClientRect();
+    if (now > exc.until || r.bottom < 70 || r.top > innerHeight - 40) endExcursion();
+    else {
+      if (fcount % 8 === 0) { const sp = spotBeside(exc.h); if (sp) exc.pos = sp; else if (exc.said) endExcursion(); }
+      if (exc) {
+        const b = textBox(exc.h);
+        tgt = { x: exc.pos.x, y: exc.pos.y };
+        /* travel along the empty right-hand side first, then glide straight in, so Pi never crosses text on the way */
+        if (exc.phase !== 'in') { const rx = railSpot().x; if (Math.abs(py - exc.pos.y) > 24 && WIDE.matches) tgt = { x: rx, y: exc.pos.y }; else exc.phase = 'in'; }
+        if (!exc.said && Math.hypot(px - tgt.x, py - tgt.y) < 30) { exc.said = true; pi.classList.add('landed'); setTimeout(() => pi.classList.remove('landed'), 700); burst(px + s / 2, py + s / 2, 18); if (exc.line) say(exc.line.t, exc.line.o); }
+      }
+    }
+  }
+  if (RM.matches) { px = tgt.x; py = tgt.y; vx = vy = 0; }
+  else {
+    /* a spring: Pi swoops and overshoots a little, like something alive */
+    const k = exc ? 0.022 : 0.03, damp = exc ? 0.78 : 0.8;
+    vx = (vx + (tgt.x - px) * k * dt) * Math.pow(damp, dt);
+    vy = (vy + (tgt.y - py) * k * dt) * Math.pow(damp, dt);
+    if (exc && !exc.said && exc.phase === 'in') { vy += Math.cos(now / 140) * 0.18; }   /* a loop-de-loop on the way out */
+    px += vx * dt; py += vy * dt;
+  }
+  const speed = Math.hypot(vx, vy);
+  pi.classList.toggle('moving', speed > 2.2);
+  pi.style.transform = `translate3d(${px.toFixed(1)}px,${py.toFixed(1)}px,0) rotate(${clamp(vx * 1.4, -24, 24).toFixed(1)}deg)`;
   fill.style.transform = `scaleY(${p.toFixed(4)})`;
   ringF.style.strokeDashoffset = (100 - p * 100).toFixed(1);
   dotsEls.forEach(d => d.classList.toggle('past', +d.dataset.p <= p + .002));
-  /* sparks trail behind Pi while it moves */
-  if (!RM.matches && Math.abs(vel) > .6 && WIDE.matches) for (let i = 0; i < 2; i++) parts.push({ x: x + SZ() / 2 + (Math.random() - .5) * 14, y: y + SZ() / 2 - Math.sign(vel) * SZ() * .3, vx: (Math.random() - .5) * .6, vy: -vel * .08 + (Math.random() - .5) * .4, life: 1 });
-  drawSparks();
-  if (bubble.classList.contains('on') && !place()) hide();
-  if (Math.abs(ty - y) > .4 || parts.length) raf = requestAnimationFrame(frame);
+  /* comet trail */
+  if (!RM.matches && speed > 1.2) for (let i = 0; i < Math.min(4, speed / 2); i++) parts.push({ x: px + s / 2 - vx * 2 + (Math.random() - .5) * 10, y: py + s * .62 - vy * 2 + (Math.random() - .5) * 10, vx: -vx * .15 + (Math.random() - .5) * .5, vy: -vy * .15 + (Math.random() - .5) * .5 + .2, life: 1, c: Math.random() < .7 ? '255,181,71' : '255,240,200', r: 1 + Math.random() * 2.6 });
+  drawFx(now);
+  if (bubble.classList.contains('on') && fcount % 6 === 0 && !place()) hide();
+  const busy = exc || back || arrow || parts.length || speed > .05 || Math.hypot(tgt.x - px, tgt.y - py) > .5;
+  if (busy && !document.hidden) raf = requestAnimationFrame(frame);
 }
 const sctx = spark.getContext('2d');
-function drawSparks() {
+function drawFx(now) {
   const d = Math.min(2, devicePixelRatio || 1);
-  if (spark.width !== innerWidth * d) { spark.width = innerWidth * d; spark.height = innerHeight * d; }
+  if (spark.width !== Math.round(innerWidth * d) || spark.height !== Math.round(innerHeight * d)) { spark.width = Math.round(innerWidth * d); spark.height = Math.round(innerHeight * d); }
   sctx.setTransform(d, 0, 0, d, 0, 0); sctx.clearRect(0, 0, innerWidth, innerHeight);
   for (let i = parts.length - 1; i >= 0; i--) {
-    const q = parts[i]; q.life -= .035; if (q.life <= 0) { parts.splice(i, 1); continue; }
-    q.x += q.vx; q.y += q.vy;
-    sctx.fillStyle = `rgba(255,${180 + Math.round(q.life * 50)},71,${q.life.toFixed(2)})`;
-    sctx.beginPath(); sctx.arc(q.x, q.y, 1 + q.life * 2.4, 0, 6.283); sctx.fill();
+    const q = parts[i]; q.life -= .028; if (q.life <= 0) { parts.splice(i, 1); continue; }
+    q.x += q.vx; q.y += q.vy; q.vx *= .96; q.vy *= .96;
+    sctx.fillStyle = `rgba(${q.c},${q.life.toFixed(2)})`;
+    sctx.beginPath(); sctx.arc(q.x, q.y, q.r * (.4 + q.life * .6), 0, 6.283); sctx.fill();
+  }
+  /* the guiding arrow: a glowing dashed curve from Pi to the end of the heading */
+  if (arrow) {
+    const b = textBox(arrow.el), left = arrow.until - now;
+    if (!b || left <= 0) { arrow = null; return; }
+    const a = Math.min(1, (now - arrow.t0) / 500, left / 500);
+    const sx = px + SZ() * .1, sy = py + SZ() / 2, ex = b.last.right + 14, ey = b.last.top + b.last.height / 2;
+    const cx = (sx + ex) / 2, cy = Math.min(sy, ey) - 90;
+    const grow = Math.min(1, (now - arrow.t0) / 700);
+    sctx.save(); sctx.globalAlpha = a; sctx.lineWidth = 2.5; sctx.strokeStyle = '#FFB547'; sctx.shadowColor = 'rgba(255,181,71,.9)'; sctx.shadowBlur = 10;
+    sctx.setLineDash([8, 8]); sctx.lineDashOffset = -now / 30;
+    sctx.beginPath();
+    const N = 40, pts = [];
+    for (let i = 0; i <= N * grow; i++) { const t = i / N, x = (1 - t) * (1 - t) * sx + 2 * (1 - t) * t * cx + t * t * ex, y = (1 - t) * (1 - t) * sy + 2 * (1 - t) * t * cy + t * t * ey; pts.push([x, y]); i ? sctx.lineTo(x, y) : sctx.moveTo(x, y); }
+    sctx.stroke(); sctx.setLineDash([]);
+    if (grow >= 1 && pts.length > 2) { const [x2, y2] = pts[pts.length - 1], [x1, y1] = pts[pts.length - 3], an = Math.atan2(y2 - y1, x2 - x1);
+      sctx.fillStyle = '#FFB547'; sctx.beginPath(); sctx.moveTo(x2, y2); sctx.lineTo(x2 - 13 * Math.cos(an - .45), y2 - 13 * Math.sin(an - .45)); sctx.lineTo(x2 - 13 * Math.cos(an + .45), y2 - 13 * Math.sin(an + .45)); sctx.closePath(); sctx.fill(); }
+    sctx.restore();
   }
 }
 const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
@@ -190,13 +297,14 @@ function check() {
   const s = STOPS[idx];
   dotsEls.forEach(d => d.classList.toggle('now', d.dataset.for === (STOPS.slice(0, idx + 1).reverse().find(x => x.rail) || {}).el?.id));
   pi.classList.add('arrive'); setTimeout(() => pi.classList.remove('arrive'), 700);
-  if (!film && !said.has(idx)) { said.add(idx); setTimeout(() => { if (cur === idx) say(s.t, { v: s.v, mood: idx % 3 ? 'happy' : 'wow' }); }, 450); }
+  if (!film && !said.has(idx)) { said.add(idx); setTimeout(() => { if (cur === idx) excursion(s, { t: s.t, o: { v: s.v, mood: idx % 3 ? 'happy' : 'wow' } }); }, 350); }
+  else if (exc && exc.h && !s.el.contains(exc.h)) endExcursion();
   clearTimeout(idleT);
   if (idleCount < 2 && !film) idleT = setTimeout(() => { if (cur === idx && scrollY < document.documentElement.scrollHeight - innerHeight * 1.5) { idleCount++; pi.classList.add('nudge'); say(EXTRA.idle[0], { v: EXTRA.idle[1] }); setTimeout(() => pi.classList.remove('nudge'), 2600); } }, 14000);
 }
 addEventListener('scroll', check, { passive: true });
 addEventListener('resize', () => { layoutDots(); kick(); });
-setInterval(() => { if (bubble.classList.contains("on") && !place()) hide(); if (pending && !pi.classList.contains('has-msg') && performance.now() - lastSay > 1800) { const [t, o] = pending; say(t, o); } }, 900);
+setInterval(() => { if (!WIDE.matches) kick(); if (bubble.classList.contains("on") && !place()) hide(); if (pending && !pi.classList.contains('has-msg') && performance.now() - lastSay > 1800) { const [t, o] = pending; say(t, o); } }, 350);
 
 /* ---------- the eye follows the pointer; Pi blinks ---------- */
 let er = null;
@@ -218,7 +326,10 @@ $$('#faq details').forEach(d => d.addEventListener('toggle', () => { if (d.open 
 
 /* ---------- wait for the intro film, then fly in ---------- */
 function arrive() {
-  film = false; document.body.classList.add('pi-in'); layoutDots(); y = -120; kick();
+  film = false; document.body.classList.add('pi-in'); layoutDots();
+  px = innerWidth / 2 - SZ() / 2; py = innerHeight / 2 - SZ() / 2; vx = 0; vy = -6;
+  pi.classList.add('m-spin'); setTimeout(() => pi.classList.remove('m-spin'), 900);
+  burst(px + SZ() / 2, py + SZ() / 2, 40); kick();
   cur = -1; check();
 }
 if (film) { document.addEventListener('osp:film-done', arrive, { once: true }); setTimeout(() => film && arrive(), 14000); }
